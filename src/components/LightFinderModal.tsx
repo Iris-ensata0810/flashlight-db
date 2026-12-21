@@ -266,7 +266,7 @@ export const LightFinderModal: React.FC<LightFinderModalProps> = ({
                       {formatWeight(res.item.weight_g)} ・ {res.item.ip_rating}
                     </span>
                     <a
-                      href={`/items/${res.item.id}`}
+                      href={`/items/${res.item.id}/`}
                       className="inline-flex items-center gap-0.5 font-bold text-sky-700 hover:underline"
                     >
                       詳細を見る

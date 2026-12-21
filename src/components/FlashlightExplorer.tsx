@@ -600,7 +600,7 @@ export const FlashlightExplorer: React.FC<FlashlightExplorerProps> = ({ items })
                     <tr key={item.id} className="hover:bg-slate-50/80">
                       <td className="px-2 py-2 align-middle">
                         <a
-                          href={`/items/${item.id}`}
+                          href={`/items/${item.id}/`}
                           className="block truncate font-bold text-slate-900 hover:text-sky-700"
                         >
                           {item.name}
@@ -714,7 +714,7 @@ export const FlashlightExplorer: React.FC<FlashlightExplorerProps> = ({ items })
                           )}
                         </div>
                         <a
-                          href={`/items/${item.id}`}
+                          href={`/items/${item.id}/`}
                           className="mt-0.5 inline-flex items-center gap-1 font-bold text-slate-900 hover:text-sky-700"
                         >
                           {item.name}
@@ -824,7 +824,7 @@ export const FlashlightExplorer: React.FC<FlashlightExplorerProps> = ({ items })
                         )}
                       </div>
                       <a
-                        href={`/items/${item.id}`}
+                        href={`/items/${item.id}/`}
                         className="mt-1 block text-sm font-bold text-slate-900 hover:text-sky-700"
                       >
                         {item.name}
@@ -898,7 +898,7 @@ export const FlashlightExplorer: React.FC<FlashlightExplorerProps> = ({ items })
                     </span>
                   </div>
                   <a
-                    href={`/items/${item.id}`}
+                    href={`/items/${item.id}/`}
                     className="inline-flex items-center gap-0.5 text-xs font-bold text-sky-700 hover:underline"
                   >
                     詳細スペック

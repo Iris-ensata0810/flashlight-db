@@ -95,7 +95,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                           )}
                         </div>
                         <a
-                          href={`/items/${item.id}`}
+                          href={`/items/${item.id}/`}
                           className="mt-0.5 inline-flex items-center gap-1 text-sm font-bold text-slate-900 hover:text-sky-700"
                         >
                           {item.name}
