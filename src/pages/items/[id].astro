@@ -1,0 +1,385 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import rawItems from '../../data/items.json';
+import {
+  FEATURE_LABELS,
+  type FlashlightItem,
+  type PracticalFeatures,
+} from '../../types/flashlight';
+import {
+  formatBattery,
+  formatCri,
+  formatLength,
+  formatLumens,
+  formatThrow,
+  formatWeight,
+  formatYen,
+} from '../../lib/flashlight';
+import { UgcReportButton } from '../../components/UgcReportButton';
+
+export function getStaticPaths() {
+  const items = rawItems as FlashlightItem[];
+  return items.map((item) => ({
+    params: { id: item.id },
+    props: { item, allItems: items },
+  }));
+}
+
+interface Props {
+  item: FlashlightItem;
+  allItems: FlashlightItem[];
+}
+
+const { item, allItems } = Astro.props;
+
+const relatedItems = allItems
+  .filter(
+    (other) =>
+      other.id !== item.id &&
+      (other.battery_type === item.battery_type || other.form_factor === item.form_factor)
+  )
+  .slice(0, 3);
+
+const featureKeys = Object.keys(FEATURE_LABELS) as (keyof PracticalFeatures)[];
+---
+
+<Layout
+  title={`${item.brand} ${item.name} スペック・集合知まとめ | FLASHLIGHT SPEC DB`}
+  description={`${item.brand}「${item.name}」のLED(${item.led_emitter})・${formatCri(item.cri)}・${formatLumens(item.max_lumens)}・${formatThrow(item.throw_m)}・ドライバ(${item.driver_type})・電池互換性・実戦ノウハウを一次情報ベースで整理。`}
+>
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 space-y-8">
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs text-slate-500">
+      <a href="/" class="hover:text-sky-700 transition-colors font-medium">DB一覧</a>
+      <span>/</span>
+      <span>{item.form_factor}</span>
+      <span>/</span>
+      <span class="text-slate-800 font-medium truncate">{item.brand} {item.name}</span>
+    </nav>
+
+    <!-- Main Spec Sheet -->
+    <article class="rounded-sm border border-slate-200 bg-white p-6 sm:p-8 space-y-8">
+      <!-- Header -->
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between border-b border-slate-200 pb-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-xs font-bold text-sky-700">{item.brand}</span>
+            <span class="rounded-xs bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+              {item.form_factor}
+            </span>
+            <span
+              class={`rounded-xs px-2 py-0.5 text-[11px] font-mono font-bold ${
+                item.cri >= 90
+                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                  : 'bg-slate-100 text-slate-600'
+              }`}
+            >
+              {formatCri(item.cri)}
+            </span>
+            <span class="rounded-xs border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-mono text-slate-700">
+              {formatBattery(item)}
+            </span>
+            <span class="text-[11px] font-mono text-slate-400">
+              確認: {item.last_verified}
+            </span>
+          </div>
+
+          <h1 class="mt-3 text-xl sm:text-2xl font-bold text-slate-900">{item.name}</h1>
+
+          <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-semibold text-slate-500">公式用途:</span>
+              {item.official_use.map((u) => (
+                <span class="rounded-xs bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-800">
+                  {u}
+                </span>
+              ))}
+            </div>
+            {item.community_use.length > 0 && (
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-sky-700">実戦評価・定番枠:</span>
+                {item.community_use.map((u) => (
+                  <span class="rounded-xs border border-sky-200 bg-sky-50 px-2 py-0.5 text-[11px] text-sky-800">
+                    {u}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div class="sm:text-right shrink-0">
+          <div class="text-[11px] text-slate-500">参考価格（目安）</div>
+          <div class="mt-0.5 font-mono text-2xl font-bold text-slate-900">
+            {formatYen(item.price_jpy_est)}
+          </div>
+        </div>
+      </div>
+
+      <!-- Spec KPI Grid -->
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div class="border border-slate-200 bg-slate-50/70 p-4">
+          <div class="text-[11px] text-slate-500">最大出力 (ANSI)</div>
+          <div class="mt-1 font-mono text-lg font-bold text-slate-900">
+            {formatLumens(item.max_lumens)}
+          </div>
+        </div>
+        <div class="border border-slate-200 bg-slate-50/70 p-4">
+          <div class="text-[11px] text-slate-500">照射距離 (ANSI FL1)</div>
+          <div class="mt-1 font-mono text-lg font-bold text-sky-800">
+            {formatThrow(item.throw_m)}
+          </div>
+        </div>
+        <div class="border border-slate-200 bg-slate-50/70 p-4">
+          <div class="text-[11px] text-slate-500">防塵防水等級</div>
+          <div class="mt-1 font-mono text-lg font-bold text-slate-900">
+            {item.ip_rating}
+          </div>
+        </div>
+        <div class="border border-slate-200 bg-slate-50/70 p-4">
+          <div class="text-[11px] text-slate-500">重量 / 全長</div>
+          <div class="mt-1 font-mono text-base sm:text-lg font-bold text-slate-900">
+            {formatWeight(item.weight_g)}
+          </div>
+          <div class="font-mono text-[11px] text-slate-500">
+            {formatLength(item.length_mm)}{item.weight_note ? ` (${item.weight_note})` : ' (電池除く)'}
+          </div>
+        </div>
+      </div>
+
+      <!-- Optical / Electrical Specs & Practical Features -->
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="border border-slate-200 p-4 text-xs sm:text-sm space-y-2.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            光学・電気・操作系スペック
+          </div>
+          <dl class="grid grid-cols-[110px_1fr] gap-y-2 text-xs">
+            <dt class="text-slate-500">LEDエミッタ</dt>
+            <dd class="font-mono font-semibold text-slate-900">{item.led_emitter}</dd>
+            <dt class="text-slate-500">CRI / CCT</dt>
+            <dd class="font-mono text-slate-900">{formatCri(item.cri)} / {item.cct_k}</dd>
+            <dt class="text-slate-500">ドライバ制御</dt>
+            <dd class="font-semibold text-slate-900">{item.driver_type}</dd>
+            <dt class="text-slate-500">UI / スイッチ</dt>
+            <dd class="text-slate-900">{item.ui_type} / {item.switch_type}</dd>
+            <dt class="text-slate-500">電池規格</dt>
+            <dd class="font-mono font-semibold text-slate-900">{formatBattery(item)}</dd>
+            <dt class="text-slate-500">USB-C直充電</dt>
+            <dd class="text-slate-900">
+              {item.usb_c_charging ? '対応' : '非対応'}
+              {item.charging_note && (
+                <span class="block text-[11px] text-slate-500 mt-0.5">{item.charging_note}</span>
+              )}
+            </dd>
+          </dl>
+          {item.spec_note && (
+            <p class="pt-2 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+              ※ {item.spec_note}
+            </p>
+          )}
+        </div>
+
+        <div class="border border-slate-200 p-4 flex flex-col justify-between gap-4">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+              実用装備・ディテール
+            </div>
+            <div class="flex flex-wrap gap-2">
+              {featureKeys.map((key) => {
+                const enabled = Boolean(item.features?.[key]);
+                return (
+                  <span
+                    class={`inline-flex items-center gap-1 rounded-xs border px-2 py-1 text-[11px] font-medium ${
+                      enabled
+                        ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                        : 'border-slate-200 bg-slate-50 text-slate-400'
+                    }`}
+                  >
+                    <span>{enabled ? '✓' : '—'}</span>
+                    {FEATURE_LABELS[key]}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 pt-3">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-800">
+              電池互換性・セル選定の注意点
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-700">
+              {item.battery_notes}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pros / Cons -->
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="border-l-2 border-emerald-600 bg-slate-50/60 p-4">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+            強み・選ぶ理由
+          </h2>
+          <ul class="mt-2.5 space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-4">
+            {item.pros.map((pro) => (
+              <li>{pro}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="border-l-2 border-rose-600 bg-slate-50/60 p-4">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-rose-700">
+            弱点・購入前の注意点
+          </h2>
+          <ul class="mt-2.5 space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-4">
+            {item.cons.map((con) => (
+              <li>{con}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Community Consensus / Field Notes -->
+      {item.field_notes.length > 0 && (
+        <div class="border-t border-slate-200 pt-6">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-xs sm:text-sm font-bold text-slate-900">
+              集合知・実戦ノウハウ（r/flashlight・BLF・国内スレ論点）
+            </h2>
+            <span class="text-[11px] font-mono text-slate-400">
+              {item.field_notes.length} NOTES
+            </span>
+          </div>
+          <div class="mt-4 space-y-3">
+            {item.field_notes.map((note) => (
+              <div class="border border-slate-200 bg-slate-50/60 p-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-xs bg-sky-100 px-2 py-0.5 text-[10px] font-mono font-semibold text-sky-800">
+                    {note.source_type}
+                  </span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-900">{note.topic}</span>
+                </div>
+                <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600">
+                  {note.summary}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Primary Sources -->
+      {item.sources.length > 0 && (
+        <div class="border-t border-slate-200 pt-6">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            一次情報・参照ソース（確認時期: {item.last_verified}）
+          </h2>
+          <ul class="mt-2.5 space-y-2 text-xs text-slate-600">
+            {item.sources.map((src) => (
+              <li class="flex flex-wrap items-center gap-2">
+                <span class="rounded-xs bg-slate-100 border border-slate-200 px-1.5 py-0.5 text-[10px] text-slate-600">
+                  {src.type}
+                </span>
+                {src.url ? (
+                  <a
+                    href={src.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sky-700 hover:underline font-medium"
+                  >
+                    {src.label} ↗
+                  </a>
+                ) : (
+                  <span>{src.label}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <!-- Links -->
+      <div class="flex flex-wrap gap-3 border-t border-slate-200 pt-6">
+        {item.affiliate_links.official ? (
+          <a
+            href={item.affiliate_links.official}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-sm bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-sky-700 transition-colors"
+          >
+            メーカー公式を見る ↗
+          </a>
+        ) : (
+          <span class="rounded-sm border border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-400">
+            公式リンク準備中
+          </span>
+        )}
+
+        {item.affiliate_links.amazon ? (
+          <a
+            href={item.affiliate_links.amazon}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-sm border border-amber-400 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100 transition-colors"
+          >
+            Amazonで価格を見る ↗
+          </a>
+        ) : (
+          <span class="rounded-sm border border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-400">
+            Amazonリンク（設定予定）
+          </span>
+        )}
+
+        {item.affiliate_links.rakuten ? (
+          <a
+            href={item.affiliate_links.rakuten}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-sm border border-rose-300 bg-rose-50 px-4 py-2 text-xs font-bold text-rose-800 hover:bg-rose-100 transition-colors"
+          >
+            楽天市場で価格を見る ↗
+          </a>
+        ) : (
+          <span class="rounded-sm border border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-400">
+            楽天リンク（設定予定）
+          </span>
+        )}
+      </div>
+    </article>
+
+    <!-- Per-item UGC Report Widget -->
+    <UgcReportButton
+      itemId={item.id}
+      itemName={`${item.brand} ${item.name}`}
+      client:load
+    />
+
+    <!-- Related Items -->
+    {relatedItems.length > 0 && (
+      <section class="pt-2">
+        <h2 class="text-sm font-bold text-slate-900 mb-3">
+          同規格・同カテゴリの比較候補
+        </h2>
+        <div class="grid gap-4 sm:grid-cols-3">
+          {relatedItems.map((rel) => (
+            <a
+              href={`/items/${rel.id}`}
+              class="rounded-sm border border-slate-200 bg-white p-4 hover:border-slate-900 transition-colors block"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono font-semibold text-sky-700">{rel.brand}</span>
+                <span class="text-[10px] font-mono text-slate-500">{formatBattery(rel)}</span>
+              </div>
+              <div class="mt-1 text-sm font-bold text-slate-900 line-clamp-1">{rel.name}</div>
+              <div class="mt-2.5 flex items-center justify-between text-xs font-mono text-slate-700">
+                <span class="font-bold">{formatYen(rel.price_jpy_est)}</span>
+                <span class="text-slate-500">
+                  {formatLumens(rel.max_lumens)} / {formatCri(rel.cri)}
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Layout>

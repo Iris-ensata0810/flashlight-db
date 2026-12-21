@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import rawItems from '../data/items.json';
+import type { FlashlightItem } from '../types/flashlight';
+import { FlashlightExplorer } from '../components/FlashlightExplorer';
+
+const items = rawItems as FlashlightItem[];
+const highCriCount = items.filter((i) => i.cri >= 90).length;
+const aaCount = items.filter(
+  (i) => i.battery_type.includes('単3') || i.battery_type.includes('14500')
+).length;
+const buckCount = items.filter((i) => i.driver_type === '定電流/Buck・Boost').length;
+---
+
+<Layout title="LEDフラッシュライト・EDCライト 横断スペック比較DB | FLASHLIGHT SPEC DB">
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+          <p class="text-[11px] font-mono font-semibold uppercase tracking-widest text-sky-700">
+            LED EMITTER × CRI / CCT × DRIVER × BATTERY SPEC
+          </p>
+          <h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            LEDフラッシュライト 横断スペック比較DB
+          </h1>
+          <p class="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+            Nichia 519A・CRI演色性・CCT色温度・Buck/Boost定電流ドライバ・Anduril 2・18650/21700/単3規格など、LEDフラッシュライトの主要スペックを横断比較できる日本語データベースです。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 border-t border-slate-100 pt-4 lg:border-t-0 lg:pt-0 text-xs">
+          <div>
+            <div class="text-slate-500">収録モデル</div>
+            <div class="mt-0.5 text-xl font-mono font-bold text-slate-900">{items.length}</div>
+          </div>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div>
+            <div class="text-slate-500">高演色 CRI90+</div>
+            <div class="mt-0.5 text-xl font-mono font-bold text-emerald-700">{highCriCount}</div>
+          </div>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div>
+            <div class="text-slate-500">定電流ドライバ</div>
+            <div class="mt-0.5 text-xl font-mono font-bold text-sky-700">{buckCount}</div>
+          </div>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div>
+            <div class="text-slate-500">単3 / 14500</div>
+            <div class="mt-0.5 text-xl font-mono font-bold text-slate-900">{aaCount}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <FlashlightExplorer items={items} client:load />
+  </section>
+
+  <section id="spec-guide" class="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
+    <div class="rounded-sm border border-slate-200 bg-white p-6">
+      <h2 class="text-sm sm:text-base font-bold text-slate-900">
+        失敗しないフラッシュライト選び：4つの客観スペック指標
+      </h2>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 text-xs leading-relaxed">
+        <div class="border-l-2 border-emerald-600 pl-3.5">
+          <div class="font-mono font-bold text-slate-900">1. LEDエミッタ &amp; CRI / CCT</div>
+          <p class="mt-1.5 text-slate-600">
+            配線色・食材・自然の立体感を正しく見るなら<strong class="text-slate-900">CRI 90+（Nichia 519A等）・4000K〜5000K</strong>。遠距離・効率特化なら6500KのSFT-40/XHP70.3 HIが有利。
+          </p>
+        </div>
+        <div class="border-l-2 border-sky-600 pl-3.5">
+          <div class="font-mono font-bold text-slate-900">2. ドライバ制御 (Buck/Boost vs FET)</div>
+          <p class="mt-1.5 text-slate-600">
+            <strong class="text-slate-900">定電流（Buck/Boost）</strong>は電池が減っても明るさが落ちにくく発熱も少ない。FET直結は安価で瞬間最大値が高いが時間経過で照度が低下しやすい。
+          </p>
+        </div>
+        <div class="border-l-2 border-amber-600 pl-3.5">
+          <div class="font-mono font-bold text-slate-900">3. 電池規格と互換性</div>
+          <p class="mt-1.5 text-slate-600">
+            防災重視ならコンビニ調達できる<strong class="text-slate-900">単3 / 14500兼用</strong>。実用出力とランタイムなら汎用<strong class="text-slate-900">18650 / 21700</strong>。フラットトップ／ボタントップの適合にも要注意。
+          </p>
+        </div>
+        <div class="border-l-2 border-slate-700 pl-3.5">
+          <div class="font-mono font-bold text-slate-900">4. UI &amp; スイッチ配置</div>
+          <p class="mt-1.5 text-slate-600">
+            即応性・誤点灯耐性なら物理<strong class="text-slate-900">テールスイッチ</strong>。多機能カスタムなら<strong class="text-slate-900">Anduril 2</strong>。家族共用や防災用途はシンプル段階UIが確実。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
