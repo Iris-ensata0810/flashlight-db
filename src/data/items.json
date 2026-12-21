@@ -75,7 +75,7 @@
     "usb_c_charging": false,
     "charging_note": "本体充電なし（付属14500セル側面にUSB-C充電ポート内蔵）",
     "switch_type": "テール",
-    "ip_rating": "IPX8",
+    "ip_rating": "非公表",
     "weight_g": 56,
     "weight_note": "アルミ版公称（銅版は96g）",
     "length_mm": 73.9,
@@ -94,7 +94,7 @@
       "replaceable_cell": true
     },
     "battery_notes": "14500リチウムイオン充電池専用（付属セルはUSB-Cポート内蔵）。1.5V単3乾電池には非対応。",
-    "spec_note": "旧TS10 V2（CSP2323・FET構成、公式ページ終了）から刷新されたV3世代。Nichia 519A 5000K（CRI90+）とBuck定電流ドライバを採用し、全長73.9mm×径21.8mm。",
+    "spec_note": "旧TS10 V2（CSP2323・FET構成、公式ページ終了）から刷新されたV3世代。Nichia 519A 5000K（CRI90+）とBuck定電流ドライバを採用し、全長73.9mm×径21.8mm。防水等級（IP表記）は公式製品ページに記載なし。",
     "pros": [
       "V3世代でNichia 519A 5000K（CRI90+）とBuck定電流ドライバへ刷新され出力維持効率が向上",
       "全長73.9mmの超小型サイズにAnduril UIとRGB補助LEDを搭載",
@@ -156,14 +156,14 @@
       "replaceable_cell": true
     },
     "battery_notes": "21700リチウムイオン充電池1本（動作電圧2.7V〜4.2V）。",
-    "spec_note": "XHP70.2版とXHP70.3 HI 高演色版を展開。消灯後3分で自動ロックアウト（消灯時5クリックでボタンLEDモードを切り替えると解除可）。55℃到達でATR温度制御が作動。",
+    "spec_note": "XHP70.2版とXHP70.3 HI 高演色版を展開。消灯後3分で自動ロックアウト（ダブルクリックで解除）。消灯時5回クリックはスイッチボタンライト表示（点灯/点滅/消灯）の切替機能。55℃到達でATR温度制御が作動。",
     "pros": [
       "Boost定電流回路により高出力域を安定維持",
       "21700採用ながら全長122mm・本体95gとコンパクトでUSB-C逆給電にも対応",
       "IP68防水かつマグネットテールを標準搭載"
     ],
     "cons": [
-      "初期設定で消灯3分後の自動ロックアウトが有効（ボタンLED切替で変更が必要）",
+      "消灯後3分で自動ロックアウトが作動し、点灯時にダブルクリック解除が必要",
       "配光角（フラッド80°/スポット30°）が広角寄りで300m超の遠距離照射には不向き"
     ],
     "field_notes": [
@@ -355,14 +355,14 @@
     "usb_c_charging": true,
     "charging_note": "本体USB-Cポート内蔵",
     "switch_type": "サイド",
-    "ip_rating": "IPX8",
+    "ip_rating": "IP68",
     "weight_g": 37,
     "weight_note": "電池・バンド除く",
     "length_mm": 67.2,
     "driver_type": "FET/ダイレクト",
     "ui_type": "シンプル段階",
     "price_jpy_est": 3600,
-    "verification_status": "不明",
+    "verification_status": "販売店",
     "official_use": ["キャンプ用ヘッドランプ", "近距離点検作業"],
     "community_use": ["小型L字マグネット作業灯"],
     "features": {
@@ -374,7 +374,7 @@
       "replaceable_cell": true
     },
     "battery_notes": "16340リチウムイオン充電池専用。",
-    "spec_note": "公式サイト接続不可のため現行仕様・継続販売状況は未確認。",
+    "spec_note": "防水等級はIP68。公式サイトはアクセス保護により自動リンク検証対象外のため販売店区分として記載。",
     "pros": [
       "本体37g・全長67.2mmの小型L字筐体",
       "LH351D（CRI90）＋TIRレンズによる近距離向けワイド配光",
@@ -1203,7 +1203,7 @@
       {
         "source_type": "メーカー公式仕様",
         "topic": "各モード出力と後継モデル",
-        "summary": "公称スペックは最大800lm・最大照射距離192m・電池込み177g・φ29.5×141.8mm。USB-C化された後継モデルとしてRX-386Rが展開されている。"
+        "summary": "公称スペックは最大800lm・最大照射距離192m・電池込み177g・φ29.5×141.8mm。後継モデルRX-386Rの公式ページでは「Micro USB充電からUSB Type-C充電に順次切替予定」と案内されており、流通ロットにより端子仕様が異なる場合がある。"
       }
     ],
     "sources": [
