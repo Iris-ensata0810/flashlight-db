@@ -37,6 +37,7 @@ import {
   formatLength,
   formatLumens,
   formatThrow,
+  formatVerificationBadge,
   formatWeight,
   formatYen,
   type FilterState,
@@ -77,11 +78,13 @@ export const FlashlightExplorer: React.FC<FlashlightExplorerProps> = ({ items })
   const filteredItems = useMemo(() => filterAndSortItems(items, filters), [items, filters]);
 
   const lumenBounds = useMemo(() => {
-    if (items.length === 0) return { minLog: 2, maxLog: 4 };
-    const vals = items.map((i) => Math.max(i.max_lumens, 1));
+    const positive = items
+      .map((i) => i.max_lumens)
+      .filter((v): v is number => typeof v === 'number' && v > 0);
+    if (positive.length === 0) return { minLog: 2, maxLog: 4 };
     return {
-      minLog: Math.log10(Math.min(...vals)),
-      maxLog: Math.log10(Math.max(...vals)),
+      minLog: Math.log10(Math.min(...positive)),
+      maxLog: Math.log10(Math.max(...positive)),
     };
   }, [items]);
 
@@ -580,14 +583,18 @@ export const FlashlightExplorer: React.FC<FlashlightExplorerProps> = ({ items })
               <tbody className="divide-y divide-slate-200">
                 {filteredItems.map((item) => {
                   const span = Math.max(lumenBounds.maxLog - lumenBounds.minLog, 0.01);
-                  const ratio = Math.max(
-                    0.08,
-                    Math.min(
-                      1,
-                      (Math.log10(Math.max(item.max_lumens, 1)) - lumenBounds.minLog) / span
-                    )
-                  );
-                  const barWidth = Math.round(ratio * 100);
+                  const barWidth =
+                    item.max_lumens !== null
+                      ? Math.round(
+                          Math.max(
+                            0.08,
+                            Math.min(
+                              1,
+                              (Math.log10(Math.max(item.max_lumens, 1)) - lumenBounds.minLog) / span
+                            )
+                          ) * 100
+                        )
+                      : 0;
                   const compactBattery = formatBattery(item).replace('内蔵リチウム', '内蔵Li');
                   return (
                     <tr key={item.id} className="hover:bg-slate-50/80">
@@ -600,34 +607,38 @@ export const FlashlightExplorer: React.FC<FlashlightExplorerProps> = ({ items })
                         </a>
                         <div className="mt-0.5 truncate font-mono text-[9px] text-slate-500">
                           <span className="font-semibold text-sky-700">{item.brand}</span>
+                          {item.is_discontinued ? ' · 販売終了' : ''}
                           {' · '}
                           {item.led_emitter}
-                          {' · '}
-                          {item.throw_m}m
+                          {item.throw_m !== null ? ` · ${item.throw_m}m` : ''}
                         </div>
                       </td>
                       <td className="relative px-1.5 py-2 text-right align-middle font-mono font-bold text-slate-900">
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-y-1 left-0 rounded-r-xs"
-                          style={{
-                            width: `${barWidth}%`,
-                            backgroundColor: 'rgba(250, 204, 21, 0.35)',
-                          }}
-                        />
+                        {barWidth > 0 && (
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-y-1 left-0 rounded-r-xs"
+                            style={{
+                              width: `${barWidth}%`,
+                              backgroundColor: 'rgba(250, 204, 21, 0.35)',
+                            }}
+                          />
+                        )}
                         <span className="relative z-10">
-                          {item.max_lumens.toLocaleString('ja-JP')}
+                          {item.max_lumens !== null
+                            ? item.max_lumens.toLocaleString('ja-JP')
+                            : '—'}
                         </span>
                       </td>
                       <td className="px-1 py-2 text-center align-middle font-mono">
                         <span
                           className={`inline-block rounded-xs px-1 py-0.5 text-[10px] font-bold ${
-                            item.cri >= 90
+                            (item.cri ?? 0) >= 90
                               ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                              : 'text-slate-600'
+                              : 'text-slate-400'
                           }`}
                         >
-                          {item.cri >= 90 ? `${item.cri}+` : `${item.cri}`}
+                          {item.cri === null ? '—' : item.cri >= 90 ? `${item.cri}+` : `${item.cri}`}
                         </span>
                       </td>
                       <td className="px-2 py-2 text-right align-middle font-mono text-[10px] font-semibold text-slate-800 whitespace-nowrap truncate">
@@ -684,13 +695,23 @@ export const FlashlightExplorer: React.FC<FlashlightExplorerProps> = ({ items })
                         </button>
                       </td>
                       <td className="px-3 py-3">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
                           <span className="font-mono text-[11px] font-bold text-sky-700">
                             {item.brand}
                           </span>
                           <span className="rounded-xs bg-slate-100 px-1.5 py-0.2 text-[10px] text-slate-600">
                             {item.form_factor}
                           </span>
+                          <span
+                            className={`rounded-xs px-1.5 py-0.2 text-[10px] font-semibold ${formatVerificationBadge(item.verification_status).className}`}
+                          >
+                            {formatVerificationBadge(item.verification_status).label}
+                          </span>
+                          {item.is_discontinued && (
+                            <span className="rounded-xs bg-rose-50 border border-rose-200 px-1.5 py-0.2 text-[10px] font-semibold text-rose-700">
+                              販売終了
+                            </span>
+                          )}
                         </div>
                         <a
                           href={`/items/${item.id}`}
@@ -707,9 +728,9 @@ export const FlashlightExplorer: React.FC<FlashlightExplorerProps> = ({ items })
                         <div className="mt-1 flex flex-wrap items-center gap-1.5">
                           <span
                             className={`rounded-xs px-1.5 py-0.2 font-mono text-[10px] font-bold ${
-                              item.cri >= 90
+                              (item.cri ?? 0) >= 90
                                 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                                : 'bg-slate-100 text-slate-600'
+                                : 'bg-slate-100 text-slate-500'
                             }`}
                           >
                             {formatCri(item.cri)}
@@ -784,13 +805,23 @@ export const FlashlightExplorer: React.FC<FlashlightExplorerProps> = ({ items })
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <span className="font-mono text-[11px] font-bold text-sky-700">
                           {item.brand}
                         </span>
                         <span className="rounded-xs bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600">
                           {item.form_factor}
                         </span>
+                        <span
+                          className={`rounded-xs px-1.5 py-0.5 text-[10px] font-semibold ${formatVerificationBadge(item.verification_status).className}`}
+                        >
+                          {formatVerificationBadge(item.verification_status).label}
+                        </span>
+                        {item.is_discontinued && (
+                          <span className="rounded-xs bg-rose-50 border border-rose-200 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">
+                            販売終了
+                          </span>
+                        )}
                       </div>
                       <a
                         href={`/items/${item.id}`}
@@ -836,9 +867,9 @@ export const FlashlightExplorer: React.FC<FlashlightExplorerProps> = ({ items })
                     </span>
                     <span
                       className={`rounded-xs px-1.5 py-0.5 font-mono font-bold ${
-                        item.cri >= 90
+                        (item.cri ?? 0) >= 90
                           ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                          : 'bg-slate-100 text-slate-600'
+                          : 'bg-slate-100 text-slate-500'
                       }`}
                     >
                       {formatCri(item.cri)}

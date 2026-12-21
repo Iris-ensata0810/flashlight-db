@@ -4,6 +4,7 @@ export type BatteryType =
   | '14500/単3'
   | '14500'
   | '単3'
+  | '単4'
   | '16340'
   | 'CR123A'
   | '内蔵リチウム';
@@ -20,6 +21,8 @@ export type FormFactor =
   | 'タクティカル・遠距離'
   | '高出力マルチセル';
 
+export type VerificationStatus = '公式' | '販売店' | '推定' | '不明';
+
 export interface PracticalFeatures {
   magnetic_tailcap: boolean;
   tailstand: boolean;
@@ -33,6 +36,7 @@ export interface FieldNote {
   source_type: string;
   topic: string;
   summary: string;
+  url?: string;
 }
 
 export interface SourceRef {
@@ -47,10 +51,10 @@ export interface FlashlightItem {
   name: string;
   form_factor: FormFactor;
   led_emitter: string;
-  cri: number;
+  cri: number | null;
   cct_k: string;
-  max_lumens: number;
-  throw_m: number;
+  max_lumens: number | null;
+  throw_m: number | null;
   battery_type: BatteryType;
   battery_count?: number;
   usb_c_charging: boolean;
@@ -63,6 +67,8 @@ export interface FlashlightItem {
   driver_type: DriverType;
   ui_type: UiType;
   price_jpy_est: number;
+  is_discontinued?: boolean;
+  verification_status: VerificationStatus;
   official_use: string[];
   community_use: string[];
   features: PracticalFeatures;
@@ -72,7 +78,7 @@ export interface FlashlightItem {
   cons: string[];
   field_notes: FieldNote[];
   sources: SourceRef[];
-  last_verified: string;
+  last_verified: string | null;
   affiliate_links: {
     official?: string;
     amazon?: string;
@@ -95,6 +101,7 @@ export const BATTERY_TYPES: BatteryType[] = [
   '14500/単3',
   '14500',
   '単3',
+  '単4',
   '16340',
   'CR123A',
   '内蔵リチウム',

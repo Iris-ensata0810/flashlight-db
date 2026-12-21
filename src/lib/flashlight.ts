@@ -7,21 +7,25 @@ import type {
   SortKey,
   SwitchType,
   UiType,
+  VerificationStatus,
 } from '../types/flashlight';
 
 export function formatYen(value: number): string {
   return `¥${value.toLocaleString('ja-JP')}`;
 }
 
-export function formatLumens(value: number): string {
+export function formatLumens(value: number | null): string {
+  if (value === null) return '非公表';
   return `${value.toLocaleString('ja-JP')} lm`;
 }
 
-export function formatThrow(value: number): string {
+export function formatThrow(value: number | null): string {
+  if (value === null) return '非公表';
   return `${value.toLocaleString('ja-JP')} m`;
 }
 
-export function formatCri(value: number): string {
+export function formatCri(value: number | null): string {
+  if (value === null) return 'CRI 非公表';
   return value >= 90 ? `CRI ${value}+` : `CRI ${value}`;
 }
 
@@ -40,6 +44,35 @@ export function formatBattery(item: FlashlightItem): string {
   return item.battery_type;
 }
 
+export function formatVerificationBadge(status: VerificationStatus): {
+  label: string;
+  className: string;
+} {
+  switch (status) {
+    case '公式':
+      return {
+        label: '公式',
+        className: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+      };
+    case '販売店':
+      return {
+        label: '販売店',
+        className: 'bg-sky-50 text-sky-800 border border-sky-200',
+      };
+    case '推定':
+      return {
+        label: '推定',
+        className: 'bg-amber-50 text-amber-800 border border-amber-200',
+      };
+    case '不明':
+    default:
+      return {
+        label: '未確認',
+        className: 'bg-slate-100 text-slate-600 border border-slate-200',
+      };
+  }
+}
+
 export interface PresetDefinition {
   id: PresetId;
   title: string;
@@ -52,14 +85,14 @@ export const OBJECTIVE_PRESETS: PresetDefinition[] = [
   {
     id: 'high-cri',
     title: '高演色(CRI90+)・自然光',
-    subtitle: 'Nichia 519A等の自然な色再現・点検/キャンプ向け',
+    subtitle: 'Nichia 519A / 219F等の高演色LED搭載・点検/キャンプ向け',
     ruleText: '抽出条件: cri >= 90',
-    predicate: (item) => item.cri >= 90,
+    predicate: (item) => (item.cri ?? 0) >= 90,
   },
   {
     id: 'aa-14500',
-    title: '単3 / 14500兼用・防災EDC',
-    subtitle: 'コンビニ調達できる乾電池対応・超小型リチウム兼用',
+    title: '単3 / 14500・防災EDC',
+    subtitle: '単3乾電池または14500リチウムイオン対応モデル',
     ruleText: '抽出条件: battery_type に「単3」または「14500」を含む',
     predicate: (item) =>
       item.battery_type.includes('単3') || item.battery_type.includes('14500'),
@@ -67,16 +100,17 @@ export const OBJECTIVE_PRESETS: PresetDefinition[] = [
   {
     id: '21700-throw',
     title: '21700・長距離/高出力',
-    subtitle: '大容量21700セルまたはANSI照射距離300m以上の遠距離機',
+    subtitle: '大容量21700セルまたは照射距離300m以上の遠距離機',
     ruleText: '抽出条件: battery_type === "21700" または throw_m >= 300',
-    predicate: (item) => item.battery_type === '21700' || item.throw_m >= 300,
+    predicate: (item) => item.battery_type === '21700' || (item.throw_m ?? 0) >= 300,
   },
   {
     id: 'usbc-ip68',
-    title: 'USB-C直充電・IP68防水',
-    subtitle: '充電器不要のUSB-C内蔵かつ防塵・水没対応IP68',
-    ruleText: '抽出条件: usb_c_charging === true かつ ip_rating === "IP68"',
-    predicate: (item) => item.usb_c_charging && item.ip_rating === 'IP68',
+    title: 'USB-C直充電・IP68/IPX8防水',
+    subtitle: '充電器不要の本体USB-C内蔵かつ水没対応(IP68/IPX8)',
+    ruleText: '抽出条件: usb_c_charging === true かつ ip_rating が IP68 または IPX8',
+    predicate: (item) =>
+      item.usb_c_charging && (item.ip_rating === 'IP68' || item.ip_rating === 'IPX8'),
   },
 ];
 
@@ -129,7 +163,7 @@ export function filterAndSortItems(
     if (filters.switchType !== 'all' && item.switch_type !== filters.switchType) return false;
     if (filters.formFactor !== 'all' && item.form_factor !== filters.formFactor) return false;
     if (filters.brand !== 'all' && item.brand !== filters.brand) return false;
-    if (filters.highCriOnly && item.cri < 90) return false;
+    if (filters.highCriOnly && (item.cri ?? 0) < 90) return false;
     if (filters.usbCOnly && !item.usb_c_charging) return false;
     if (filters.magneticOnly && !item.features.magnetic_tailcap) return false;
     if (filters.maxPrice !== null && item.price_jpy_est > filters.maxPrice) return false;
@@ -164,13 +198,13 @@ export function filterAndSortItems(
       case 'price_desc':
         return b.price_jpy_est - a.price_jpy_est;
       case 'lumens_desc':
-        return b.max_lumens - a.max_lumens;
+        return (b.max_lumens ?? -1) - (a.max_lumens ?? -1);
       case 'throw_desc':
-        return b.throw_m - a.throw_m;
+        return (b.throw_m ?? -1) - (a.throw_m ?? -1);
       case 'weight_asc':
         return a.weight_g - b.weight_g;
       case 'cri_desc':
-        return b.cri - a.cri || a.price_jpy_est - b.price_jpy_est;
+        return (b.cri ?? -1) - (a.cri ?? -1) || a.price_jpy_est - b.price_jpy_est;
       default:
         return 0;
     }
@@ -179,12 +213,7 @@ export function filterAndSortItems(
   return sorted;
 }
 
-export type FinderUse =
-  | 'edc'
-  | 'disaster'
-  | 'camp'
-  | 'work'
-  | 'throw';
+export type FinderUse = 'edc' | 'disaster' | 'camp' | 'work' | 'throw';
 
 export type FinderBatteryPref = 'aa_required' | 'liion_18650_21700' | 'any';
 
@@ -209,7 +238,9 @@ export function findRecommendedLights(
   items: FlashlightItem[],
   query: FinderQuery
 ): FinderResult[] {
-  let pool = items.filter((item) => item.price_jpy_est <= query.budget);
+  const currentItems = items.filter((i) => !i.is_discontinued);
+  const baseItems = currentItems.length > 0 ? currentItems : items;
+  let pool = baseItems.filter((item) => item.price_jpy_est <= query.budget);
 
   if (query.batteryPref === 'aa_required') {
     const aaPool = pool.filter((item) => item.battery_type.includes('単3'));
@@ -222,14 +253,13 @@ export function findRecommendedLights(
   }
 
   if (pool.length === 0) {
-    pool = [...items];
+    pool = [...baseItems];
   }
 
   const scored: FinderResult[] = pool.map((item) => {
     let points = 0;
     const reasons: string[] = [];
 
-    // Primary use objective rules
     if (query.primaryUse === 'edc') {
       if (item.form_factor === 'ハンディEDC') {
         points += 30;
@@ -253,7 +283,10 @@ export function findRecommendedLights(
     } else if (query.primaryUse === 'disaster') {
       if (item.battery_type.includes('単3')) {
         points += 35;
-        reasons.push(`乾電池対応 (${item.battery_type})`);
+        reasons.push(`単3乾電池対応 (${item.battery_type})`);
+      } else if (item.battery_type === '単4') {
+        points += 20;
+        reasons.push(`単4乾電池対応 (${formatBattery(item)})`);
       }
       if (item.driver_type === '定電流/Buck・Boost') {
         points += 25;
@@ -269,14 +302,14 @@ export function findRecommendedLights(
       }
       if (item.features.tailstand) {
         points += 10;
-        reasons.push('テールスタンドで簡易ランタン化');
+        reasons.push('テールスタンド対応');
       }
     } else if (query.primaryUse === 'camp') {
       if (item.form_factor === 'L字・ヘッドランプ') {
         points += 25;
         reasons.push('ハンズフリー運用可');
       }
-      if (item.cri >= 90) {
+      if ((item.cri ?? 0) >= 90) {
         points += 25;
         reasons.push(`高演色 CRI ${item.cri}+`);
       }
@@ -296,7 +329,7 @@ export function findRecommendedLights(
         points += 30;
         reasons.push('マグネットテールで金属面固定');
       }
-      if (item.cri >= 90) {
+      if ((item.cri ?? 0) >= 90) {
         points += 25;
         reasons.push(`配線・色判別に有利な CRI ${item.cri}+`);
       }
@@ -309,16 +342,16 @@ export function findRecommendedLights(
         reasons.push('L字/ヘッドランプで両手作業可');
       }
     } else if (query.primaryUse === 'throw') {
-      if (item.throw_m >= 300) {
+      if ((item.throw_m ?? 0) >= 300) {
         points += 40;
         reasons.push(`長距離照射 ${item.throw_m}m`);
-      } else if (item.throw_m >= 200) {
+      } else if ((item.throw_m ?? 0) >= 200) {
         points += 20;
         reasons.push(`照射距離 ${item.throw_m}m`);
       }
-      if (item.max_lumens >= 2000) {
+      if ((item.max_lumens ?? 0) >= 2000) {
         points += 20;
-        reasons.push(`高出力 ${item.max_lumens.toLocaleString('ja-JP')}lm`);
+        reasons.push(`高出力 ${(item.max_lumens ?? 0).toLocaleString('ja-JP')}lm`);
       }
       if (item.battery_type === '21700') {
         points += 15;
@@ -329,7 +362,6 @@ export function findRecommendedLights(
       }
     }
 
-    // Battery preference bonus
     if (query.batteryPref === 'aa_required' && item.battery_type.includes('単3')) {
       points += 20;
     } else if (
@@ -340,24 +372,22 @@ export function findRecommendedLights(
       reasons.push(`高容量 ${item.battery_type}`);
     }
 
-    // CRI preference bonus
     if (query.criPref === 'high_cri') {
-      if (item.cri >= 90) {
+      if ((item.cri ?? 0) >= 90) {
         points += 25;
         if (!reasons.some((r) => r.includes('CRI'))) {
           reasons.push(`高演色 CRI ${item.cri}+ (${item.led_emitter})`);
         }
       }
     } else if (query.criPref === 'output') {
-      if (item.max_lumens >= 1500) {
+      if ((item.max_lumens ?? 0) >= 1500) {
         points += 20;
         if (!reasons.some((r) => r.includes('lm'))) {
-          reasons.push(`高出力 ${item.max_lumens.toLocaleString('ja-JP')}lm`);
+          reasons.push(`高出力 ${(item.max_lumens ?? 0).toLocaleString('ja-JP')}lm`);
         }
       }
     }
 
-    // Budget compliance bonus (in case fallback pool was used)
     if (item.price_jpy_est <= query.budget) {
       points += 10;
     }

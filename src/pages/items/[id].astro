@@ -12,6 +12,7 @@ import {
   formatLength,
   formatLumens,
   formatThrow,
+  formatVerificationBadge,
   formatWeight,
   formatYen,
 } from '../../lib/flashlight';
@@ -41,11 +42,12 @@ const relatedItems = allItems
   .slice(0, 3);
 
 const featureKeys = Object.keys(FEATURE_LABELS) as (keyof PracticalFeatures)[];
+const vBadge = formatVerificationBadge(item.verification_status);
 ---
 
 <Layout
-  title={`${item.brand} ${item.name} スペック・集合知まとめ | FLASHLIGHT SPEC DB`}
-  description={`${item.brand}「${item.name}」のLED(${item.led_emitter})・${formatCri(item.cri)}・${formatLumens(item.max_lumens)}・${formatThrow(item.throw_m)}・ドライバ(${item.driver_type})・電池互換性・実戦ノウハウを一次情報ベースで整理。`}
+  title={`${item.brand} ${item.name} スペック詳細 | FLASHLIGHT SPEC DB`}
+  description={`${item.brand}「${item.name}」のLED(${item.led_emitter})・${formatCri(item.cri)}・${formatLumens(item.max_lumens)}・${formatThrow(item.throw_m)}・ドライバ(${item.driver_type})・電池互換性を整理。`}
 >
   <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 space-y-8">
     <!-- Breadcrumb -->
@@ -69,7 +71,7 @@ const featureKeys = Object.keys(FEATURE_LABELS) as (keyof PracticalFeatures)[];
             </span>
             <span
               class={`rounded-xs px-2 py-0.5 text-[11px] font-mono font-bold ${
-                item.cri >= 90
+                (item.cri ?? 0) >= 90
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                   : 'bg-slate-100 text-slate-600'
               }`}
@@ -79,8 +81,16 @@ const featureKeys = Object.keys(FEATURE_LABELS) as (keyof PracticalFeatures)[];
             <span class="rounded-xs border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-mono text-slate-700">
               {formatBattery(item)}
             </span>
+            <span class={`rounded-xs px-2 py-0.5 text-[11px] font-semibold ${vBadge.className}`}>
+              出典区分: {vBadge.label}
+            </span>
+            {item.is_discontinued && (
+              <span class="rounded-xs border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
+                販売終了
+              </span>
+            )}
             <span class="text-[11px] font-mono text-slate-400">
-              確認: {item.last_verified}
+              確認: {item.last_verified ?? '未確認'}
             </span>
           </div>
 
@@ -97,7 +107,7 @@ const featureKeys = Object.keys(FEATURE_LABELS) as (keyof PracticalFeatures)[];
             </div>
             {item.community_use.length > 0 && (
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-semibold text-sky-700">実戦評価・定番枠:</span>
+                <span class="text-[11px] font-semibold text-sky-700">主な運用シーン:</span>
                 {item.community_use.map((u) => (
                   <span class="rounded-xs border border-sky-200 bg-sky-50 px-2 py-0.5 text-[11px] text-sky-800">
                     {u}
@@ -238,12 +248,12 @@ const featureKeys = Object.keys(FEATURE_LABELS) as (keyof PracticalFeatures)[];
         </div>
       </div>
 
-      <!-- Community Consensus / Field Notes -->
+      <!-- Technical / Operational Notes -->
       {item.field_notes.length > 0 && (
         <div class="border-t border-slate-200 pt-6">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-xs sm:text-sm font-bold text-slate-900">
-              集合知・実戦ノウハウ（r/flashlight・BLF・国内スレ論点）
+              仕様・運用メモ
             </h2>
             <span class="text-[11px] font-mono text-slate-400">
               {item.field_notes.length} NOTES
@@ -271,7 +281,7 @@ const featureKeys = Object.keys(FEATURE_LABELS) as (keyof PracticalFeatures)[];
       {item.sources.length > 0 && (
         <div class="border-t border-slate-200 pt-6">
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
-            一次情報・参照ソース（確認時期: {item.last_verified}）
+            参照ソース（区分: {vBadge.label} / 確認日: {item.last_verified ?? '未確認'}）
           </h2>
           <ul class="mt-2.5 space-y-2 text-xs text-slate-600">
             {item.sources.map((src) => (

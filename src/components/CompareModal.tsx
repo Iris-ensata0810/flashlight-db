@@ -7,6 +7,7 @@ import {
   formatLength,
   formatLumens,
   formatThrow,
+  formatVerificationBadge,
   formatWeight,
   formatYen,
 } from '../lib/flashlight';
@@ -26,8 +27,10 @@ export const CompareModal: React.FC<CompareModalProps> = ({
 }) => {
   if (items.length === 0) return null;
 
-  const maxLumens = Math.max(...items.map((i) => i.max_lumens));
-  const maxThrow = Math.max(...items.map((i) => i.throw_m));
+  const lumenVals = items.map((i) => i.max_lumens).filter((v): v is number => v !== null);
+  const throwVals = items.map((i) => i.throw_m).filter((v): v is number => v !== null);
+  const maxLumens = lumenVals.length > 0 ? Math.max(...lumenVals) : null;
+  const maxThrow = throwVals.length > 0 ? Math.max(...throwVals) : null;
   const minWeight = Math.min(...items.map((i) => i.weight_g));
   const minPrice = Math.min(...items.map((i) => i.price_jpy_est));
 
@@ -49,7 +52,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
               横並びスペック比較（{items.length} / 4モデル）
             </h2>
             <p className="text-[11px] text-slate-500">
-              客観スペックのみを並列表示（ハイライトは比較候補内の最大・最軽量・最安値）
+              ハイライトは比較候補内の最大出力・最大照射距離・最軽量・最安値
             </p>
           </div>
           <button
@@ -76,8 +79,20 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="font-mono text-[11px] font-bold text-sky-700">
-                          {item.brand}
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-mono text-[11px] font-bold text-sky-700">
+                            {item.brand}
+                          </span>
+                          <span
+                            className={`rounded-xs px-1.5 py-0.2 text-[10px] font-semibold ${formatVerificationBadge(item.verification_status).className}`}
+                          >
+                            {formatVerificationBadge(item.verification_status).label}
+                          </span>
+                          {item.is_discontinued && (
+                            <span className="rounded-xs bg-rose-50 border border-rose-200 px-1.5 py-0.2 text-[10px] font-semibold text-rose-700">
+                              販売終了
+                            </span>
+                          )}
                         </div>
                         <a
                           href={`/items/${item.id}`}
@@ -130,9 +145,9 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                   <td key={item.id} className="border-l border-slate-200 p-3">
                     <span
                       className={`inline-block rounded-xs px-1.5 py-0.5 font-mono text-[11px] font-bold ${
-                        item.cri >= 90
+                        (item.cri ?? 0) >= 90
                           ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                          : 'bg-slate-100 text-slate-700'
+                          : 'bg-slate-100 text-slate-600'
                       }`}
                     >
                       {formatCri(item.cri)}
@@ -147,7 +162,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                   <td
                     key={item.id}
                     className={`border-l border-slate-200 p-3 font-mono font-bold ${
-                      item.max_lumens === maxLumens && items.length > 1
+                      maxLumens !== null && item.max_lumens === maxLumens && items.length > 1
                         ? 'bg-sky-50/70 text-sky-900'
                         : 'text-slate-900'
                     }`}
@@ -162,7 +177,7 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                   <td
                     key={item.id}
                     className={`border-l border-slate-200 p-3 font-mono font-bold ${
-                      item.throw_m === maxThrow && items.length > 1
+                      maxThrow !== null && item.throw_m === maxThrow && items.length > 1
                         ? 'bg-sky-50/70 text-sky-900'
                         : 'text-slate-900'
                     }`}

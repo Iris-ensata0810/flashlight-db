@@ -13,14 +13,16 @@
     "usb_c_charging": true,
     "charging_note": "本体USB-Cポート内蔵（C-to-C充電対応）",
     "switch_type": "サイド",
-    "ip_rating": "IP67",
+    "ip_rating": "IPX8",
     "weight_g": 65,
+    "weight_note": "電池除く",
     "length_mm": 116.2,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "シンプル段階",
     "price_jpy_est": 4500,
+    "verification_status": "公式",
     "official_use": ["EDC・日常携行", "アウトドア", "点検・作業"],
-    "community_use": ["初めての本格18650ライト", "519Aデドーム改造ベース", "車載・防災常備"],
+    "community_use": ["18650汎用EDC", "車載・防災常備"],
     "features": {
       "magnetic_tailcap": true,
       "tailstand": true,
@@ -29,60 +31,60 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "汎用フラットトップ/ボタントップ18650対応（Wurkkos 3000mAhセル付属パッケージあり）。保護回路付きの極端に長いセルはスプリング圧が強くなる場合あり。",
-    "spec_note": "旧FC11のFETドライバから高効率Buck定電流ドライバへ刷新されたC型（Constant current）。",
+    "battery_notes": "汎用18650リチウムイオン充電池1本（動作電圧2.7V〜4.2V、逆接保護回路内蔵）。",
+    "spec_note": "旧FC11のFETドライバからBuck定電流回路へ刷新されたモデル。Turbo点灯90秒後に自動減光（ステップダウン）が作動。",
     "pros": [
-      "5,000円以下でNichia 519A（CRI90+）＋Buck定電流ドライバ＋USB-C充電を完備",
-      "バッテリー電圧が下がっても中出力（約300〜400lm）をフラットに維持",
-      "ステップ調光と無段階ランピングを簡単に切替可能、マグネットテール標準装備"
+      "Nichia 519A（CRI90+）＋Buck定電流回路＋本体USB-C充電を搭載",
+      "防水等級IPX8準拠かつ6061アルミ合金HAIII硬質アルマイト筐体",
+      "段階調光と無段階ランピングの切替に対応し、マグネットテール標準装備"
     ],
     "cons": [
-      "防塵防水はIP67止まり（USB-Cゴムキャップの密閉管理が必要）",
-      "サイドスイッチの位置が暗闇でやや探りにくい（クリップを180度反対側に配置するのが定番）"
+      "USB-C充電ポートがゴムキャップ式のため水濡れ前の密閉確認が必要",
+      "サイドスイッチがフラット寄りで暗所ではクリップ位置を目印にする必要がある"
     ],
     "field_notes": [
       {
-        "source_type": "r/flashlight 定番推奨",
-        "topic": "初心者向け1本目のデファクトスタンダード",
-        "summary": "旧FC11の弱点だった「電池残量に比例して暗くなるFET挙動」がFC11CのBuckドライバ採用で解消。発熱も抑えられ、最初の一本として圧倒的に推奨されている。"
-      },
-      {
-        "source_type": "BLF / 改造コミュニティ",
-        "topic": "Nichia 519A デドーム適性",
-        "summary": "ベゼルを緩めれば519Aのシリコンドームを綿棒等で剥がす「デドーム」が容易。5000Kをデドームすると約3700K前後のややロージーな暖色＆集光寄りの配光に変化する。"
+        "source_type": "メーカー公式仕様",
+        "topic": "Buck定電流ドライバと90秒自動ステップダウン",
+        "summary": "公式仕様でBuck circuitおよび過熱防止の90秒Turbo自動ステップダウンを明記。オレンジピールリフレクター採用で近〜中距離の配光ムラを抑えている。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Wurkkos FC11C Product Page", "url": "https://wurkkos.com/products/wurkkos-fc11c-nichia-519a-buck-circuit-flashlight" },
-      { "type": "海外レビュー", "label": "1Lumen / ZeroAir Runtime & Buck Driver Measurement" }
+      {
+        "type": "メーカー公式",
+        "label": "Wurkkos FC11C Product Page",
+        "url": "https://wurkkos.com/products/wurkkos-fc11c-nichia-519a-buck-circuit-flashlight"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
       "official": "https://wurkkos.com/products/wurkkos-fc11c-nichia-519a-buck-circuit-flashlight"
     }
   },
   {
-    "id": "wurkkos-ts10-v2",
+    "id": "wurkkos-ts10-v3",
     "brand": "Wurkkos",
-    "name": "TS10 V2 (Anduril 2)",
+    "name": "TS10 V3 (Nichia 519A / Buck / Anduril)",
     "form_factor": "ハンディEDC",
-    "led_emitter": "CSP2323 ×3",
+    "led_emitter": "Nichia 519A",
     "cri": 90,
-    "cct_k": "4000K / 6000K選択可",
-    "max_lumens": 1400,
-    "throw_m": 130,
+    "cct_k": "5000K",
+    "max_lumens": 900,
+    "throw_m": 125,
     "battery_type": "14500",
     "usb_c_charging": false,
-    "charging_note": "本体充電なし（別途14500対応充電器が必要）",
+    "charging_note": "本体充電なし（付属14500セル側面にUSB-C充電ポート内蔵）",
     "switch_type": "テール",
     "ip_rating": "IPX8",
-    "weight_g": 32,
-    "length_mm": 71.5,
-    "driver_type": "FET/ダイレクト",
+    "weight_g": 56,
+    "weight_note": "アルミ版公称（銅版は96g）",
+    "length_mm": 73.9,
+    "driver_type": "定電流/Buck・Boost",
     "ui_type": "Anduril 2",
-    "price_jpy_est": 3800,
-    "official_use": ["超小型EDC", "マニア向けカスタムUI"],
-    "community_use": ["Anduril 2入門機", "コインポケット常駐ライト", "RGB Aux LEDによるバッテリー残量表示"],
+    "price_jpy_est": 4800,
+    "verification_status": "公式",
+    "official_use": ["超小型EDC", "カスタムUI運用"],
+    "community_use": ["Anduril UI小型機", "RGB補助LEDによる状態表示"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": true,
@@ -91,31 +93,34 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "14500リチウムイオン電池専用（1.5Vの単3乾電池は一切動作しない）。フラットトップ推奨。",
-    "spec_note": "V2でRGBマルチカラー補助LED（Aux LED）とファームウェア書き換え用フラッシングパッドを標準搭載。",
+    "battery_notes": "14500リチウムイオン充電池専用（付属セルはUSB-Cポート内蔵）。1.5V単3乾電池には非対応。",
+    "spec_note": "旧TS10 V2（CSP2323・FET構成、公式ページ終了）から刷新されたV3世代。Nichia 519A 5000K（CRI90+）とBuck定電流ドライバを採用し、全長73.9mm×径21.8mm。",
     "pros": [
-      "全長71.5mm・32gの極小サイズで最大1400lm＋CRI90+の3灯TIR配光",
-      "Anduril 2フル対応で温度上限・補助LED電圧表示・ランピング挙動を自在にカスタム可能",
-      "テールEスイッチのクリック感が軽快で4,000円前後の圧倒的コスパ"
+      "V3世代でNichia 519A 5000K（CRI90+）とBuck定電流ドライバへ刷新され出力維持効率が向上",
+      "全長73.9mmの超小型サイズにAnduril UIとRGB補助LEDを搭載",
+      "USB-C直挿し充電対応の14500バッテリーが標準付属"
     ],
     "cons": [
-      "単3乾電池非対応かつ本体充電ポートなし",
-      "FET直結のためTurbo点灯時は数十秒で急速発熱・サーマルステップダウンが入る"
+      "1.5Vの単3乾電池・ニッケル水素電池では動作しない（14500専用）",
+      "テール電子スイッチのためポケット携行時は4クリックのロックアウト運用が推奨される"
     ],
     "field_notes": [
       {
-        "source_type": "r/flashlight コミュニティ",
-        "topic": "誤点灯対策とAux LEDの暗電流",
-        "summary": "テールEスイッチはポケット内で押されやすいため4クリックの電子ロックアウト運用が必須。Aux LEDをHigh設定のまま放置すると14500セルを数週間で消費するためLow設定が推奨される。"
+        "source_type": "メーカー公式仕様",
+        "topic": "TS10 V2からの主な変更点",
+        "summary": "旧V2（最大1400lm・CSP2323・FET駆動）に対し、V3はNichia 519A 5000K＋Buck定電流ドライバ（最大900lm・125m）へ変更され、付属14500セルもUSB-C内蔵仕様となった。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Wurkkos TS10 V2 Product Page", "url": "https://wurkkos.com/products/wurkkos-ts10-v2" },
-      { "type": "海外フォーラム", "label": "BLF TS10 Discussion Thread" }
+      {
+        "type": "メーカー公式",
+        "label": "Wurkkos TS10 V3 900LM 125M Nichia 519A Product Page",
+        "url": "https://wurkkos.com/products/wurkkos-ts10-v3-519a-5000k-high-cri-light"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
-      "official": "https://wurkkos.com/products/wurkkos-ts10-v2"
+      "official": "https://wurkkos.com/products/wurkkos-ts10-v3-519a-5000k-high-cri-light"
     }
   },
   {
@@ -134,12 +139,14 @@
     "switch_type": "サイド",
     "ip_rating": "IP68",
     "weight_g": 95,
+    "weight_note": "電池除く",
     "length_mm": 122,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "シンプル段階",
     "price_jpy_est": 7200,
+    "verification_status": "公式",
     "official_use": ["夜間巡回", "キャンプ・アウトドア", "防災・非常用電源"],
-    "community_use": ["1000lm超を連続維持する高効率フラッドライト", "21700コスパ王者"],
+    "community_use": ["高効率フラッドライト", "USB-C逆給電対応21700機"],
     "features": {
       "magnetic_tailcap": true,
       "tailstand": true,
@@ -148,31 +155,34 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "非保護フラットトップ21700対応（付属セルは5000mAh）。保護回路付きの長い21700は収まらない場合がある。",
-    "spec_note": "XHP70.2版（広角重視）とXHP70.3 HI 90CRI版（色再現・中心照度向上）が存在。数値は公称最大値。",
+    "battery_notes": "21700リチウムイオン充電池1本（動作電圧2.7V〜4.2V）。",
+    "spec_note": "XHP70.2版とXHP70.3 HI 高演色版を展開。消灯後3分で自動ロックアウト（消灯時5クリックでボタンLEDモードを切り替えると解除可）。55℃到達でATR温度制御が作動。",
     "pros": [
-      "高効率Boostドライバにより約1100〜1300lmのハイ出力を長時間フラット維持",
-      "21700採用ながら全長122mmと非常にコンパクトでUSB-C逆充電にも対応",
-      "XHP70.3 HI 90CRI仕様なら高出力と自然な演色性を両立"
+      "Boost定電流回路により高出力域を安定維持",
+      "21700採用ながら全長122mm・本体95gとコンパクトでUSB-C逆給電にも対応",
+      "IP68防水かつマグネットテールを標準搭載"
     ],
     "cons": [
-      "デフォルトで3分無操作の自動ロックアウトが有効になっており好みが分かれる（解除可能）",
-      "配光はワイド寄り（フラッド）のため300m超の遠距離照射には不向き"
+      "初期設定で消灯3分後の自動ロックアウトが有効（ボタンLED切替で変更が必要）",
+      "配光角（フラッド80°/スポット30°）が広角寄りで300m超の遠距離照射には不向き"
     ],
     "field_notes": [
       {
-        "source_type": "r/flashlight / 1Lumen",
-        "topic": "自動ロックアウト解除と実測持続出力",
-        "summary": "サイドスイッチのLEDインジケータを常時点灯モードに切り替えると自動ロックアウトが無効化される仕様がコミュニティで広く共有されている。熱管理下の実測持続出力は同価格帯トップクラス。"
+        "source_type": "メーカー公式仕様",
+        "topic": "自動ロックアウトとボタンLED設定",
+        "summary": "公式仕様により消灯後3分経過で自動ロックアウト（ダブルクリックで解除）が作動する。消灯状態から5回素早くクリックすることでスイッチインジケータの点灯/点滅/消灯を切り替え可能。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Wurkkos TS22 Product Page", "url": "https://wurkkos.com/products/powerful-edc-flashlight-ts22-4500lm" },
-      { "type": "海外レビュー", "label": "ZeroAir Wurkkos TS22 Review" }
+      {
+        "type": "メーカー公式",
+        "label": "Wurkkos TS22 XHP70.3 LED Flashlight Product Page",
+        "url": "https://wurkkos.com/products/powerful-flashlight-ts22-4500lm"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
-      "official": "https://wurkkos.com/products/powerful-edc-flashlight-ts22-4500lm"
+      "official": "https://wurkkos.com/products/powerful-flashlight-ts22-4500lm"
     }
   },
   {
@@ -181,7 +191,7 @@
     "name": "SC18",
     "form_factor": "ハンディEDC",
     "led_emitter": "Luminus SST-40",
-    "cri": 70,
+    "cri": null,
     "cct_k": "6000K-6500K",
     "max_lumens": 1800,
     "throw_m": 217,
@@ -191,12 +201,14 @@
     "switch_type": "サイド",
     "ip_rating": "IP68",
     "weight_g": 55,
+    "weight_note": "電池除く",
     "length_mm": 101.5,
     "driver_type": "FET/ダイレクト",
     "ui_type": "シンプル段階",
     "price_jpy_est": 3200,
+    "verification_status": "販売店",
     "official_use": ["日常携行", "防災備蓄", "入門用18650ライト"],
-    "community_use": ["バラマキ・車載予備ライト", "3,000円台の最小クラス18650"],
+    "community_use": ["車載予備ライト", "小型18650機"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": true,
@@ -205,30 +217,26 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "非保護フラットトップ18650対応（電池付属セットが安価に流通）。",
+    "battery_notes": "非保護フラットトップまたは標準18650対応。",
+    "spec_note": "販売店・流通仕様に基づく数値。CRIはメーカー非公表。",
     "pros": [
-      "18650機として極小クラスの全長101.5mm・55gで最大1800lm",
-      "USB-C充電・IP68防水を備えながら3,000円前後で買える高コスパ",
+      "18650機としてコンパクトな全長101.5mm・本体55gで最大1800lm",
+      "本体USB-C充電・IP68防水を備え低価格で入手しやすい",
       "TIR光学レンズにより中心スポットと周辺光のバランスが扱いやすい"
     ],
     "cons": [
-      "FETドライバのため電池残量低下に伴い最大照度が徐々に低下する",
-      "SST-40は低出力域でやや緑かぶり（グリーンティント）が出やすくCRIも70前後"
+      "FET駆動のため電池電圧の低下に伴い最大照度が徐々に低下する",
+      "高演色LED仕様がなくCRI値は非公表"
     ],
-    "field_notes": [
+    "field_notes": [],
+    "sources": [
       {
-        "source_type": "国内スレ / r/flashlight",
-        "topic": "Wurkkos WK03との兄弟機関係",
-        "summary": "Sofirn SC18とWurkkos WK03は同一工場の設計ベース。色再現を重視しない車載予備や家族への配布用として、電池込みの価格破壊モデルとして定番化している。"
+        "type": "販売店仕様",
+        "label": "国内流通・販売店公開スペック（公式サイト接続制限のためURL未掲載）"
       }
     ],
-    "sources": [
-      { "type": "メーカー公式", "label": "Sofirn SC18 Product Page", "url": "https://www.sofirnlight.com/products/sofirn-sc18-rechargeable-flashlight" }
-    ],
-    "last_verified": "2026-12",
-    "affiliate_links": {
-      "official": "https://www.sofirnlight.com/products/sofirn-sc18-rechargeable-flashlight"
-    }
+    "last_verified": null,
+    "affiliate_links": {}
   },
   {
     "id": "sofirn-sp36-blf",
@@ -237,22 +245,24 @@
     "form_factor": "高出力マルチセル",
     "led_emitter": "Samsung LH351D ×4",
     "cri": 90,
-    "cct_k": "5000K (4000K/2700K展開あり)",
+    "cct_k": "5000K / 4000K / 2700K",
     "max_lumens": 5650,
     "throw_m": 352,
     "battery_type": "18650",
     "battery_count": 3,
     "usb_c_charging": true,
-    "charging_note": "USB-C内蔵（C-to-C充電・逆充電対応）",
+    "charging_note": "本体USB-Cポート内蔵",
     "switch_type": "サイド",
     "ip_rating": "IPX8",
     "weight_g": 300,
+    "weight_note": "電池除く",
     "length_mm": 126.7,
     "driver_type": "FET/ダイレクト",
     "ui_type": "Anduril 2",
     "price_jpy_est": 8800,
-    "official_use": ["キャンプ・広域照明", "夜間探索", "防災ランタン代用"],
-    "community_use": ["ソーダ缶ライト入門の定番", "ディフューザー装着で高演色ランタン運用"],
+    "verification_status": "不明",
+    "official_use": ["キャンプ・広域照明", "夜間探索", "長時間照明"],
+    "community_use": ["マルチセル広域ライト"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": true,
@@ -261,31 +271,21 @@
       "pocket_clip": false,
       "replaceable_cell": true
     },
-    "battery_notes": "18650×3本並列接続。接触リング構造のためボタントップ18650が必須（フラットトップは通電不可）。同一銘柄・同劣化度の3本をセット運用すること。",
+    "battery_notes": "18650×3本並列接続。接触リング構造のためボタントップ18650が必要（フラットトップは接触不良となる）。同一銘柄3本のセット運用が必須。",
+    "spec_note": "公式サイト接続不可のため現行ロット仕様・在庫状況は未確認。",
     "pros": [
-      "18650×3本の大容量（約9000mAh）と5650lm・CRI90+の圧倒的コストパフォーマンス",
-      "BLF（BudgetLightForum）コラボ設計によるAnduril 2搭載",
-      "熱容量が大きく、小型機より1000〜1500lmクラスの連続維持が安定"
+      "18650×3本並列の大容量とLH351D×4灯（CRI90）による広域高出力",
+      "Anduril 2ファームウェア搭載で無段階調光・各種モードに対応",
+      "単セル小型機より熱容量が大きく中〜高出力の維持に余裕がある"
     ],
     "cons": [
-      "電池込み約440gと重量級でポケット携行は不可",
-      "ボタントップ18650必須のため、手持ちのフラットトップセルがそのまま使えない"
+      "本体のみで約300g（電池込み約440g）と重くポケット携行には不向き",
+      "ボタントップ18650専用のためフラットトップセルが流用できない"
     ],
-    "field_notes": [
-      {
-        "source_type": "BLF / r/flashlight",
-        "topic": "ディフューザー装着による停電・キャンプランタン化",
-        "summary": "別売シリコンディフューザーを被せてテールスタンドさせ、Anduril 2のキャンドルモードを使うと高演色・超長時間ランタンとして機能する。温度校正を行うとステップダウン挙動が改善する。"
-      }
-    ],
-    "sources": [
-      { "type": "メーカー公式", "label": "Sofirn SP36 BLF Anduril 2", "url": "https://www.sofirnlight.com/products/sofirn-sp36-blf-anduril-2-0-rechargeable-flashlight" },
-      { "type": "海外フォーラム", "label": "BudgetLightForum SP36 BLF Edition Thread" }
-    ],
-    "last_verified": "2026-12",
-    "affiliate_links": {
-      "official": "https://www.sofirnlight.com/products/sofirn-sp36-blf-anduril-2-0-rechargeable-flashlight"
-    }
+    "field_notes": [],
+    "sources": [],
+    "last_verified": null,
+    "affiliate_links": {}
   },
   {
     "id": "sofirn-q8-plus",
@@ -293,23 +293,25 @@
     "name": "Q8 Plus (16000lm)",
     "form_factor": "高出力マルチセル",
     "led_emitter": "Cree XHP50B ×6",
-    "cri": 70,
-    "cct_k": "6500K (5000K展開あり)",
+    "cri": null,
+    "cct_k": "6500K / 5000K",
     "max_lumens": 16000,
     "throw_m": 554,
     "battery_type": "21700",
     "battery_count": 3,
     "usb_c_charging": true,
-    "charging_note": "USB-C急速充電＆モバイルバッテリー出力対応",
+    "charging_note": "USB-C充電＆モバイルバッテリー逆給電対応",
     "switch_type": "サイド",
     "ip_rating": "IP68",
     "weight_g": 492,
+    "weight_note": "電池除く",
     "length_mm": 133,
     "driver_type": "FET/ダイレクト",
     "ui_type": "Anduril 2",
     "price_jpy_est": 14800,
-    "official_use": ["広域サーチライト", "災害時の夜間広範囲照明", "大型フィールド探索"],
-    "community_use": ["コスパ最強の16,000lm超爆光モンスター", "Molicel P45B換装で20,000lm超チャレンジ"],
+    "verification_status": "販売店",
+    "official_use": ["広域サーチライト", "夜間広範囲照明", "フィールド探索"],
+    "community_use": ["21700×3マルチセル大光量機"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": true,
@@ -318,40 +320,35 @@
       "pocket_clip": false,
       "replaceable_cell": true
     },
-    "battery_notes": "21700×3本並列。ボタントップ21700推奨（高放電セルMolicel P42A/P45B等のフラットトップを使う場合は真鍮アダプターリングが必要）。",
+    "battery_notes": "21700×3本並列接続。正極リング接触のためボタントップ21700推奨（同一銘柄・同充電状態の3本をセット運用）。",
+    "spec_note": "CRI値は非公表。公式サイトのクローラ接続制限により販売店公開仕様で照合。",
     "pros": [
-      "1万円台半ばで公称16,000lm・照射距離554mを実現する破格の出力性能",
-      "21700×3本（最大15,000mAh）の大容量＋USB-C逆充電で非常用電源にもなる",
-      "三脚ネジ穴（1/4インチ）を備え、据え置き投光器として運用可能"
+      "公称最大16,000lm・照射距離554mの大光量マルチセル設計",
+      "21700×3本の大容量＋USB-C逆給電に対応",
+      "1/4インチ三脚ネジ穴を備え据え置き投光器として固定可能"
     ],
     "cons": [
-      "電池3本込みで約700gに達し、長時間の手持ちにはハンドル装着が望ましい",
-      "Turbo時は凄まじい発熱を伴い、1分以内にサーマルステップダウンが作動する"
+      "電池3本込みで約700gに達する重量級ボディ",
+      "最大出力時は急激に発熱し短時間で温度制御ステップダウンが入る"
     ],
-    "field_notes": [
+    "field_notes": [],
+    "sources": [
       {
-        "source_type": "r/flashlight / 1Lumen",
-        "topic": "高放電セルによる実測出力の伸び",
-        "summary": "FETドライバ構成のため電池の内部抵抗がそのまま最大出力に直結する。付属セルでも約15,000〜16,000lmを実測し、Molicel P45B＋コンタクトアダプタ運用では20,000lm近くまで伸びる報告がある。"
+        "type": "販売店仕様",
+        "label": "販売店・流通公開スペック（公式サイト接続制限のためURL未掲載）"
       }
     ],
-    "sources": [
-      { "type": "メーカー公式", "label": "Sofirn Q8 Plus Product Page", "url": "https://www.sofirnlight.com/products/sofirn-q8plus-16000lm-powerful-flashlight" },
-      { "type": "海外レビュー", "label": "1Lumen Sofirn Q8 Plus Review" }
-    ],
-    "last_verified": "2026-12",
-    "affiliate_links": {
-      "official": "https://www.sofirnlight.com/products/sofirn-q8plus-16000lm-powerful-flashlight"
-    }
+    "last_verified": null,
+    "affiliate_links": {}
   },
   {
     "id": "sofirn-hs10",
     "brand": "Sofirn",
-    "name": "HS10 (超小型ヘッドランプ)",
+    "name": "HS10 (小型16340ヘッドランプ)",
     "form_factor": "L字・ヘッドランプ",
     "led_emitter": "Samsung LH351D",
     "cri": 90,
-    "cct_k": "4000K / 5000K選択可",
+    "cct_k": "4000K / 5000K",
     "max_lumens": 1100,
     "throw_m": 129,
     "battery_type": "16340",
@@ -360,12 +357,14 @@
     "switch_type": "サイド",
     "ip_rating": "IPX8",
     "weight_g": 37,
+    "weight_note": "電池・バンド除く",
     "length_mm": 67.2,
     "driver_type": "FET/ダイレクト",
     "ui_type": "シンプル段階",
     "price_jpy_est": 3600,
-    "official_use": ["登山・キャンプ用ヘッドランプ", "近距離点検作業"],
-    "community_use": ["3,000円台のCRI90+小型L字ライト", "マグネット作業灯"],
+    "verification_status": "不明",
+    "official_use": ["キャンプ用ヘッドランプ", "近距離点検作業"],
+    "community_use": ["小型L字マグネット作業灯"],
     "features": {
       "magnetic_tailcap": true,
       "tailstand": true,
@@ -374,53 +373,46 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "16340リチウムイオン充電池専用（CR123A一次電池は電圧・保護仕様の違いから非推奨）。",
+    "battery_notes": "16340リチウムイオン充電池専用。",
+    "spec_note": "公式サイト接続不可のため現行仕様・継続販売状況は未確認。",
     "pros": [
-      "37g・全長67.2mmの超軽量L字筐体で頭部に着けても揺れにくい",
-      "CRI90+のLH351D＋ビーズTIRレンズにより手元作業に最適な均一ワイド配光",
-      "USB-C充電・マグネットテール・ヘッドバンド付属で低価格"
+      "本体37g・全長67.2mmの小型L字筐体",
+      "LH351D（CRI90）＋TIRレンズによる近距離向けワイド配光",
+      "本体USB-C充電・マグネットテール・ヘッドバンドに対応"
     ],
     "cons": [
-      "16340セル（約800mAh）のため高出力時のランタイムは18650機に大きく劣る",
-      "FET制御のため中〜高出力での定電流維持力はSkilhunt H04 RC等に譲る"
+      "16340セル（約800mAhクラス）のため18650機に比べ連続点灯時間が短い",
+      "FET制御のため電池残量低下に伴い出力が下がる"
     ],
-    "field_notes": [
-      {
-        "source_type": "r/flashlight / 国内キャンプ勢",
-        "topic": "超軽量バックアップ＆手元作業用としての評価",
-        "summary": "200lm以下の常用域なら発熱も少なく手元の色再現が優秀。長時間行動する縦走登山より、キャンプサイトでの調理・設営や整備のマグネット作業灯として評価が高い。"
-      }
-    ],
-    "sources": [
-      { "type": "メーカー公式", "label": "Sofirn HS10 Product Page", "url": "https://www.sofirnlight.com/products/sofirn-hs10-usb-c-rechargeable-mini-16340-headlamp" }
-    ],
-    "last_verified": "2026-12",
-    "affiliate_links": {
-      "official": "https://www.sofirnlight.com/products/sofirn-hs10-usb-c-rechargeable-mini-16340-headlamp"
-    }
+    "field_notes": [],
+    "sources": [],
+    "last_verified": null,
+    "affiliate_links": {}
   },
   {
     "id": "convoy-s2-plus-519a",
     "brand": "Convoy",
-    "name": "S2+ (Nichia 519A 4500K)",
+    "name": "S2+ (Nichia 519A)",
     "form_factor": "ハンディEDC",
     "led_emitter": "Nichia 519A",
     "cri": 90,
-    "cct_k": "4500K (2700K〜5700K選択可)",
-    "max_lumens": 1100,
-    "throw_m": 160,
+    "cct_k": "2700K〜5700K選択可",
+    "max_lumens": null,
+    "throw_m": null,
     "battery_type": "18650",
     "usb_c_charging": false,
     "charging_note": "本体充電なし（別途18650充電器が必要）",
     "switch_type": "テール",
-    "ip_rating": "IPX6",
+    "ip_rating": "非公表",
     "weight_g": 76,
+    "weight_note": "電池除く",
     "length_mm": 118,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "シンプル段階",
     "price_jpy_est": 3500,
-    "official_use": ["EDC・汎用照明", "カスタムベース機"],
-    "community_use": ["色温度・TIRレンズ交換の実験機", "定電流5A Buckドライバ指名買い"],
+    "verification_status": "公式",
+    "official_use": ["EDC・汎用照明"],
+    "community_use": ["色温度・ドライバ指定オーダー機", "光学パーツ換装ベース"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": true,
@@ -429,28 +421,32 @@
       "pocket_clip": false,
       "replaceable_cell": true
     },
-    "battery_notes": "非保護フラットトップ18650推奨（保護回路付き長尺セルも概ね収まるが、5A Buckドライバ時は10A以上放電可能なセル推奨）。",
-    "spec_note": "Convoy公式で5A Buck定電流ドライバ・各種CCT・12グループUIを指定注文可能。クリップとマグネットリングは別売オプション。",
+    "battery_notes": "公式指定は非保護（Unprotected）18650リチウムイオン電池×1本（電池別売）。",
+    "spec_note": "Convoy公式ページではLED・ドライバ構成別の選択式のためANSI FL1準拠の最大ルーメン・照射距離・IP防水等級は非公表。寸法（全長118mm×径24.1mm）と重量（76g）、オレンジピールリフレクター、4モード/12グループUIは公式記載値。",
     "pros": [
-      "Nichia 519Aの2700K〜5700Kまで全色温度と5A Buckドライバを格安で選べる自由度",
-      "分解・メンテナンスが極めて容易で、TIRレンズ交換やLED換装パーツが豊富",
-      "物理テールスイッチのため待機暗電流ゼロ・ポケット誤点灯が起きにくい"
+      "Nichia 519Aの色温度や定電流ドライバ、4モード/12グループUIを注文時に選択可能",
+      "ARコートガラスレンズ・オレンジピールリフレクター採用で分解整備もしやすい",
+      "物理テールスイッチのため待機電流がゼロ"
     ],
     "cons": [
-      "USB-C充電ポート非搭載で外部充電器が必須",
-      "防水等級はIPX6（生活防水・豪雨レベル）であり水没対応のIP68ではない"
+      "USB-C充電ポート・電池・ポケットクリップが標準では付属しない",
+      "メーカー公式でANSIルーメン・照射距離・IP防水等級の数値試験値が公表されていない"
     ],
     "field_notes": [
       {
-        "source_type": "r/flashlight / BLF",
-        "topic": "12グループUIのカスタマイズとTIRレンズ化",
-        "summary": "半押し連打で12種類のモードグループ（例：0.1%-1%-10%-35%-100%やメモリON/OFF）を設定可能。オレンジピールリフレクターから別売の60度ビーズTIRへ交換すると極上の近距離フラッド機になる。"
+        "source_type": "メーカー公式仕様",
+        "topic": "12グループUIの設定方式",
+        "summary": "公式パラメータ表にて4モード（0.1%-3%-30%-100%）および12グループUI（点灯中に20回素早くタップして設定モードへ移行、0.1%ムーンライトやメモリ有無を選択可）の手順が公開されている。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Convoylight S2+ with Nichia 519A", "url": "https://convoylight.com/products/convoy-s2-black-18650-flashlight" }
+      {
+        "type": "メーカー公式",
+        "label": "Convoylight Convoy S2+ black 18650 flashlight",
+        "url": "https://convoylight.com/products/convoy-s2-black-18650-flashlight"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
       "official": "https://convoylight.com/products/convoy-s2-black-18650-flashlight"
     }
@@ -458,25 +454,27 @@
   {
     "id": "convoy-m21b",
     "brand": "Convoy",
-    "name": "M21B (SFT-40 / 8A Buck)",
+    "name": "M21B (SFT-40 / 3V 8A)",
     "form_factor": "タクティカル・遠距離",
     "led_emitter": "Luminus SFT-40",
-    "cri": 70,
-    "cct_k": "5000K / 6500K選択可",
-    "max_lumens": 2000,
-    "throw_m": 480,
+    "cri": null,
+    "cct_k": "色温度選択式",
+    "max_lumens": null,
+    "throw_m": null,
     "battery_type": "21700",
     "usb_c_charging": false,
     "charging_note": "本体充電なし（別途21700充電器が必要）",
     "switch_type": "テール",
-    "ip_rating": "IPX6",
+    "ip_rating": "非公表",
     "weight_g": 120,
+    "weight_note": "電池除く",
     "length_mm": 141.5,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "シンプル段階",
     "price_jpy_est": 4800,
-    "official_use": ["遠距離照射", "夜間巡回・探索"],
-    "community_use": ["5,000円以下の最強ポケットスロワー", "XHP70.3 HI R9050仕様との作り分け"],
+    "verification_status": "公式",
+    "official_use": ["中〜遠距離照射", "屋外照明"],
+    "community_use": ["SFT-40＋スムースリフレクター構成", "XHP70.3 HI 6V 5A構成との選択"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": true,
@@ -485,28 +483,32 @@
       "pocket_clip": false,
       "replaceable_cell": true
     },
-    "battery_notes": "非保護フラットトップ21700（15A以上高放電推奨：Molicel P45B / Samsung 40T等）。",
-    "spec_note": "代表構成としてSFT-40＋8A Buckドライバを掲載。高演色XHP70.3 HI R9050＋6V Boost構成も選択可能。",
+    "battery_notes": "標準（非保護）21700リチウムイオン電池×1本（電池別売）。SFT-40は3V/8A出力ドライバのため高放電セルが必要。",
+    "spec_note": "Convoy公式ページではエミッタ選択式（SFT-40はスムースリフレクター＋3V/8Aドライバ、XHP70.3 HIはOPリフレクター＋6V/5Aドライバ等）のため、ANSI最大ルーメン・照射距離・IP防水等級は非公表。ヘッド径35.7mm・ボディ径27.1mm・全長141.5mm・重量120gは公式記載値。",
     "pros": [
-      "ヘッド径35.7mmのスリム筐体でANSI照射距離480mに届く高い遠達性",
-      "8A Buck定電流ドライバにより高出力域の効率と安定性が優秀",
-      "5,000円未満で21700対応の本格スロワーが入手できる"
+      "ヘッド径35.7mmの中型21700ホストにSFT-40（3V/8A）やXHP70.3 HI（6V/5A）等を自在に構成可能",
+      "物理テールスイッチとテールスタンド対応のシンプルなアルミ筐体",
+      "5,000円前後の低価格で定電流高出力ドライバ構成を入手可能"
     ],
     "cons": [
-      "本体充電機能なし、クリップ・ホルスター類は別売",
-      "SFT-40 6500Kは集光特化のため近距離の手元作業にはスポットが強すぎる"
+      "本体充電機能なし、電池・クリップ・ホルスター類は別売",
+      "ANSI FL1準拠のルーメン・照射距離・IP防水等級が公式ページで非公表"
     ],
     "field_notes": [
       {
-        "source_type": "r/flashlight / BLF",
-        "topic": "5000K版SFT-40とXHP70.3 HI版の選び分け",
-        "summary": "純粋な遠距離照射ならSFT-40 5000K（ティントがクリーンで6500Kより見やすい）が人気。汎用性と実用スポットを求める層にはXHP70.3 HI R9050（4000K/5000K）＋Boostドライバ構成が推されている。"
+        "source_type": "メーカー公式仕様",
+        "topic": "LED別のリフレクターとドライバ出力対応表",
+        "summary": "公式仕様表にてSFT-40はSmooth（SMO）リフレクター＋3V/8Aドライバ、Nichia 519AはOrange Peel（OP）＋3V/6A、XHP70.3 HI / SFT-70は6V/5Aドライバが指定されている。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Convoylight M21B 21700 Flashlight", "url": "https://convoylight.com/products/convoy-m21b-21700-flashlight" }
+      {
+        "type": "メーカー公式",
+        "label": "Convoylight Convoy M21B 21700 flashlight",
+        "url": "https://convoylight.com/products/convoy-m21b-21700-flashlight"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
       "official": "https://convoylight.com/products/convoy-m21b-21700-flashlight"
     }
@@ -518,7 +520,7 @@
     "form_factor": "ハンディEDC",
     "led_emitter": "Nichia 519A",
     "cri": 90,
-    "cct_k": "4500K (3000K展開あり)",
+    "cct_k": "4500K / 3000K",
     "max_lumens": 750,
     "throw_m": 110,
     "battery_type": "14500/単3",
@@ -527,12 +529,14 @@
     "switch_type": "サイド",
     "ip_rating": "IPX8",
     "weight_g": 34,
+    "weight_note": "電池除く",
     "length_mm": 84,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "シンプル段階",
     "price_jpy_est": 7800,
+    "verification_status": "販売店",
     "official_use": ["軽量EDC", "防災・乾電池兼用常備", "日常点検"],
-    "community_use": ["14500/単3デュアル燃料EDCの最高峰", "マグネット充電＆定電流の優等生"],
+    "community_use": ["14500/単3デュアル燃料EDC"],
     "features": {
       "magnetic_tailcap": true,
       "tailstand": true,
@@ -541,31 +545,26 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "14500リチウムイオン（保護回路付き推奨）および単3形ニッケル水素（エネループ等）・アルカリ電池に両対応。単3装填時はマグネット充電を行わないこと。",
+    "battery_notes": "14500リチウムイオンおよび単3形ニッケル水素・アルカリ電池に両対応。単3装填時はマグネット充電を行わないこと。",
+    "spec_note": "公式サイト接続制限のため販売店公開仕様に基づき記載。",
     "pros": [
-      "14500と単3乾電池の両方で高効率な定電流制御が効くデュアル燃料設計",
-      "Nichia 519A 4500K（CRI90+）の美しい配光と34gの軽量アルミボディ",
-      "0.2lmの極低ムーンライト、2ウェイクリップ、マグネットテールをすべて完備"
+      "14500と単3乾電池の両方に対応するデュアル燃料・定電流制御設計",
+      "Nichia 519A（CRI90+）採用かつ本体34gの軽量ボディ",
+      "極低ムーンライト、2ウェイクリップ、マグネットテールを搭載"
     ],
     "cons": [
-      "充電方式がUSB-Cではなく専用マグネットケーブル（MC-10）",
-      "単3電池運用時の最大出力は約240lmに制限される"
+      "充電方式がUSB-C直挿しではなく専用マグネットケーブル（MC-10）",
+      "単3電池運用時は14500運用時より最大出力が制限される"
     ],
-    "field_notes": [
+    "field_notes": [],
+    "sources": [
       {
-        "source_type": "r/flashlight コミュニティ",
-        "topic": "「14500/単3の王様」と呼ばれる理由",
-        "summary": "V3世代でUIが洗練され、14500でもニッケル水素単3でも安定したフラット出力を維持する点が絶賛されている。防災袋にはエネループを入れて保管し、普段は14500で運用する使い分けが定番。"
+        "type": "販売店仕様",
+        "label": "販売店・流通公開スペック（公式サイト接続制限のためURL未掲載）"
       }
     ],
-    "sources": [
-      { "type": "メーカー公式", "label": "Skilhunt M150 V3 Product Page", "url": "https://www.skilhunt.com/product/m150-v3-aa-14500-usb-magnetic-rechargeable-flashlight/" },
-      { "type": "海外レビュー", "label": "ZeroAir Skilhunt M150 V3 519A Review" }
-    ],
-    "last_verified": "2026-12",
-    "affiliate_links": {
-      "official": "https://www.skilhunt.com/product/m150-v3-aa-14500-usb-magnetic-rechargeable-flashlight/"
-    }
+    "last_verified": null,
+    "affiliate_links": {}
   },
   {
     "id": "skilhunt-h04-rc",
@@ -583,12 +582,14 @@
     "switch_type": "サイド",
     "ip_rating": "IPX8",
     "weight_g": 48,
+    "weight_note": "電池・バンド除く",
     "length_mm": 99.9,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "シンプル段階",
     "price_jpy_est": 9200,
+    "verification_status": "不明",
     "official_use": ["登山・トレイル", "整備・電気点検", "ハンズフリー作業"],
-    "community_use": ["18650高演色ヘッドランプのベンチマーク", "HB3ヘッドバンドの着脱性評価"],
+    "community_use": ["18650高演色L字ヘッドランプ"],
     "features": {
       "magnetic_tailcap": true,
       "tailstand": true,
@@ -597,38 +598,28 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "汎用18650（フラットトップ/ボタントップ、保護あり/なし幅広く対応）。CR123A×2本も非常時対応。",
+    "battery_notes": "汎用18650対応（CR123A×2本にも対応）。",
+    "spec_note": "公式サイトに接続できないため現行エミッタ選択肢・最新公称値は未確認。",
     "pros": [
-      "ビーズTIRレンズ＋Nichia 519A 4500Kによるムラのない高演色フラッド配光",
-      "クリップを付けたままワンタッチで着脱できるHB3ヘッドバンドが極めて優秀",
-      "Buck定電流ドライバにより約350〜400lmを2時間以上フラット維持"
+      "TIRレンズ＋Nichia 519Aによる近距離向け高演色フラッド配光",
+      "ワンタッチ着脱式ヘッドバンドとマグネットテールでヘッドランプ/作業灯を兼用可能",
+      "定電流ドライバ採用で中出力域の明るさが安定"
     ],
     "cons": [
-      "充電は専用マグネットケーブル（USB-C直挿し非対応）",
-      "広角特化のため100m先の遠距離確認には別ライトが必要"
+      "本体USB-Cポート非搭載（専用マグネット充電ケーブル方式）",
+      "広角配光のため遠距離照射には不向き"
     ],
-    "field_notes": [
-      {
-        "source_type": "r/flashlight 定番推奨",
-        "topic": "ヘッドランプ部門の不動のリファレンス機",
-        "summary": "Armytek Wizard C2 Pro Nichiaと双璧をなす高演色18650ヘッドランプ。価格・重量・HB3バンドの使い勝手・Nichia 519Aの美しいティントの総合バランスで最も推奨される頻度が高い。"
-      }
-    ],
-    "sources": [
-      { "type": "メーカー公式", "label": "Skilhunt H04 RC Product Page", "url": "https://www.skilhunt.com/product/h04-rc-led-headlamp/" },
-      { "type": "海外レビュー", "label": "TGR / ZeroAir Skilhunt H04 RC Review" }
-    ],
-    "last_verified": "2026-12",
-    "affiliate_links": {
-      "official": "https://www.skilhunt.com/product/h04-rc-led-headlamp/"
-    }
+    "field_notes": [],
+    "sources": [],
+    "last_verified": null,
+    "affiliate_links": {}
   },
   {
     "id": "acebeam-pokelit-aa",
     "brand": "Acebeam",
-    "name": "Pokelit AA (Nichia 519A)",
+    "name": "Pokelit AA (Nichia 219F)",
     "form_factor": "ハンディEDC",
-    "led_emitter": "Nichia 519A",
+    "led_emitter": "Nichia 219F",
     "cri": 90,
     "cct_k": "5000K",
     "max_lumens": 550,
@@ -638,13 +629,15 @@
     "charging_note": "本体充電なし（付属14500セル側面にUSB-Cポート内蔵）",
     "switch_type": "テール",
     "ip_rating": "IP68",
-    "weight_g": 35.5,
+    "weight_g": 54.6,
+    "weight_note": "電池含む",
     "length_mm": 94.8,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "シンプル段階",
     "price_jpy_est": 3900,
-    "official_use": ["日常EDC", "防災常備", "ギフト・入門用"],
-    "community_use": ["3,000〜4,000円台の最強単3/14500入門機", "メカニカルテールEDC"],
+    "verification_status": "公式",
+    "official_use": ["日常EDC", "防災常備", "入門用"],
+    "community_use": ["単3/14500兼用メカニカルテールEDC"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": false,
@@ -653,29 +646,32 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "付属USB-C内蔵14500セルのほか、市販の単3アルカリ・ニッケル水素電池（エネループ等）にそのまま対応。",
-    "spec_note": "グレー/グリーン等の通常アルミ版がNichia 519A 5000K CRI90+（550lm）。一部高出力CW版（1000lm）は別LEDなので型番確認が必要。",
+    "battery_notes": "付属USB-C充電ポート付き14500リチウムイオン電池のほか、市販の単3形アルカリ乾電池・ニッケル水素充電池に対応。",
+    "spec_note": "現行公式ラインナップ（OD Green / Orange / Black）は全色Nichia 219F 5000K CRI≥90（最大550lm / 86m / 1849cd）仕様。",
     "pros": [
-      "3,000円台後半でNichia 519A（CRI90+）＋USB-C内蔵14500セル付属＋IP68",
-      "単3乾電池もそのまま使えるため停電・防災用途との相性が抜群",
-      "Low/Med/Highのシンプル3段階＋物理テールスイッチで誰でも迷わず操作可能"
+      "Nichia 219F 5000K（CRI≥90）＋USB-Cポート内蔵14500セル付属＋IP68（2m防水）",
+      "市販の単3アルカリ・ニッケル水素電池もそのまま使用でき防災備蓄と相性が良い",
+      "5lm / 190lm / 550lmのシンプル3段階＋物理テールスイッチ＋2ウェイクリップ"
     ],
     "cons": [
-      "最小出力が5lm（単3時0.5lm）であり14500時は本格的なムーンライトがない",
-      "テールスイッチが突出しているためテールスタンド不可、マグネット非搭載"
+      "最低出力が5lm（14500使用時）で1lm以下のムーンライトモードは非搭載",
+      "テールスイッチ突出形状のためテールスタンド不可、マグネット非搭載"
     ],
     "field_notes": [
       {
-        "source_type": "r/flashlight / Amazonレビュー精査",
-        "topic": "グレー/グリーン（519A版）とブラック（1000lm CW版）の違い",
-        "summary": "カラーによって搭載LEDが異なる点に注意が必要。高演色Nichia 519A 5000K目当てなら550lm表記のダークグリーンやグレー版を選ぶのが鉄則。定電流ドライバの安定性も価格以上と高評価。"
+        "source_type": "メーカー公式仕様",
+        "topic": "現行エミッタは全色Nichia 219F 5000K CRI≥90",
+        "summary": "Acebeam公式製品ページの現行仕様ではOD Green・Orange・BlackすべてNichia 219F 5000K CRI90（Low 5lm 58h / Mid 190lm 2h21min / High 550~330lm 86m）に統一されている。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Acebeam Pokelit AA Product Page", "url": "https://www.acebeam.com/pokelit-aa" },
-      { "type": "海外レビュー", "label": "ZeroAir Acebeam Pokelit AA Review" }
+      {
+        "type": "メーカー公式",
+        "label": "Acebeam Pokelit AA Product Page",
+        "url": "https://www.acebeam.com/pokelit-aa"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
       "official": "https://www.acebeam.com/pokelit-aa"
     }
@@ -692,16 +688,18 @@
     "throw_m": 210,
     "battery_type": "21700",
     "usb_c_charging": true,
-    "charging_note": "本体USB-Cポート内蔵（防水キャップ＋内部防水構造）",
+    "charging_note": "本体USB-Cポート内蔵",
     "switch_type": "サイド",
     "ip_rating": "IP68",
     "weight_g": 145,
+    "weight_note": "電池除く（電池込み217g）",
     "length_mm": 129.3,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "シンプル段階",
     "price_jpy_est": 15800,
+    "verification_status": "公式",
     "official_use": ["点検・整備プロ用途", "アウトドア・キャンプ", "高耐久EDC"],
-    "community_use": ["1000lmを90分以上完全フラット維持する高演色21700の完成形"],
+    "community_use": ["高演色クアッド21700フラッド機"],
     "features": {
       "magnetic_tailcap": true,
       "tailstand": true,
@@ -710,28 +708,32 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "付属保護回路付き21700（5000mAh）推奨。非保護フラットトップ21700もデュアルスプリングにより動作するが、衝撃時の瞬断を避けるなら長尺ボタントップが安定。",
+    "battery_notes": "付属ACEBEAM 21700（5000mAh）充電池対応。",
+    "spec_note": "E75シリーズには6500K CW版（最大4500lm）、XP-LR版（4000lm/440m）、Nichia 519A 5000K CRI>90版（最大3000lm/210m）が存在。本項目はNichia 519A仕様を記載。",
     "pros": [
-      "Nichia 519A×4灯（CRI90+）でHigh約1000lmを約1時間40分完全にフラット維持",
-      "肉厚なアルミ筐体・ステンレスベゼル・内部防水USB-Cポートによる圧倒的ビルド品質",
-      "1lmムーンライト・強力マグネットテール・直感的なサイドスイッチUIを完備"
+      "Nichia 519A×4灯（CRI>90）と定電流ドライバにより安定した高演色ワイド配光を実現",
+      "AL6061-T6アルミHAIII筐体・1.5m耐落下・IP68（水深2m/30分）の高い耐久性",
+      "1lmムーンライト・残量インジケータ付きメタルスイッチ・マグネットテールを完備"
     ],
     "cons": [
-      "電池込み約217gとズッシリ重く、軽装ポケットEDCにはやや大柄",
-      "1万円台半ばのプレミアム価格帯"
+      "電池込み217g（本体145g・ヘッド径35mm）と大柄で薄手ポケット携行には重い",
+      "1万円台半ばの上位価格帯"
     ],
     "field_notes": [
       {
-        "source_type": "r/flashlight / 1Lumen",
-        "topic": "「迷ったらE75」と言われる持続出力グラフ",
-        "summary": "高演色クアッド機は熱ダレしやすいのが常識だが、E75は高効率Buckドライバと熱設計により、1000lm（Highモード）で電池切れ直前まで一直線のフラットランタイムを実測で叩き出す点が別格とされる。"
+        "source_type": "メーカー公式仕様",
+        "topic": "LEDバリエーション別のスペック差",
+        "summary": "同一筐体で4×TN Cool White 6500K（4500lm）、4×CREE XP-LR 6500K（4000lm/440m）、4×Nichia 519A 5000K CRI>90が併売されているため購入時のLED選択確認が重要。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Acebeam E75 High CRI Product Page", "url": "https://www.acebeam.com/e75" },
-      { "type": "海外レビュー", "label": "1Lumen Acebeam E75 519A Review" }
+      {
+        "type": "メーカー公式",
+        "label": "Acebeam E75 Quad-core EDC Flashlight Product Page",
+        "url": "https://www.acebeam.com/e75"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
       "official": "https://www.acebeam.com/e75"
     }
@@ -742,22 +744,24 @@
     "name": "L35 2.0 (XHP70.3 HI)",
     "form_factor": "タクティカル・遠距離",
     "led_emitter": "Cree XHP70.3 HI",
-    "cri": 70,
-    "cct_k": "6500K (5000K展開あり)",
+    "cri": null,
+    "cct_k": "6500K / 4000K選択可",
     "max_lumens": 5000,
     "throw_m": 650,
     "battery_type": "21700",
     "usb_c_charging": false,
-    "charging_note": "本体充電なし（付属21700セル側にUSB-Cポート内蔵）",
+    "charging_note": "本体充電なし（付属21700セル側面にUSB-Cポート内蔵）",
     "switch_type": "デュアル",
     "ip_rating": "IP68",
-    "weight_g": 171,
+    "weight_g": 250,
+    "weight_note": "電池含む",
     "length_mm": 152,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "タクティカル",
     "price_jpy_est": 18500,
+    "verification_status": "公式",
     "official_use": ["夜間捜索・警備", "アウトドア遠距離照射", "タクティカル運用"],
-    "community_use": ["TIR遠距離×実用周辺光の最高傑作", "1800lm級を長時間維持する実用スロワー"],
+    "community_use": ["大口径TIR遠距離×広周辺光スロワー"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": false,
@@ -766,28 +770,32 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "付属USB-C内蔵保護回路付き21700推奨（高放電20Aクラス）。本体に充電ポートを置かないことで防水・耐衝撃信頼性を高めている。",
+    "battery_notes": "付属USB-Cポート内蔵ACEBEAM 21700（5000mAh）対応。本体側に充電ポートを設けない防水・耐衝撃重視設計。",
+    "spec_note": "公式カラー/色温度展開はXHP70.3 HI 6500Kおよび4000Kオプション（CRI値は非公表）。High 1800lm（370m）で1.5時間、Turbo 5000~1800lm（650m / 105,625cd）。",
     "pros": [
-      "大型TIR光学レンズ＋XHP70.3 HIにより650mの遠達性と足元まで見える広い周辺光を両立",
-      "Boost定電流ドライバにより約1600〜1800lmの高出力を1.5時間近くフラット維持",
-      "テールスイッチで即座にTurbo、サイドスイッチでムーンライト〜通常段を操作できるデュアルUI"
+      "大口径TIRレンズ＋XHP70.3 HIにより最大650m（105,625cd）の遠達性と広い周辺光を両立",
+      "High 1800lmで1.5時間、Moonlight 1lmで最大12日間点灯する定電流制御",
+      "テール（即Turbo）＋サイド（通常調光・1lmムーンライト）のデュアルスイッチ構成"
     ],
     "cons": [
-      "ヘッド径54.2mmと大口径のためズボンポケット携行は不可（ホルスター・バッグ向け）",
-      "本体側にUSB-Cポートがなく充電のたびに電池を取り出す必要がある"
+      "ヘッド径54.2mm・電池込み250gと大型でポケット携行には不向き（ホルスター向け）",
+      "充電時は本体から21700セルを取り出してUSB-Cケーブルを挿す必要がある"
     ],
     "field_notes": [
       {
-        "source_type": "r/flashlight コミュニティ",
-        "topic": "「実用屋外ライトの到達点」と評される配光設計",
-        "summary": "通常のリフレクター遠距離機と違い、大型TIRによる滑らかで広大なスピル（周辺光）が足元の段差まで照らしつつ650m先も視認できる。旧L35（XHP70.2）からV2.0でXHP70.3 HIへ刷新され、照射距離とティントの均一性が大幅に向上した。"
+        "source_type": "メーカー公式仕様",
+        "topic": "色温度オプションと防水仕様",
+        "summary": "公式ラインナップは6500K標準およびBlack HAIIIモデルの4000Kオプション。ステンレスストライクベゼルを備え、水深5m記載（仕様表IP68 2m/30min）のタフネス設計。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Acebeam L35 2.0 Product Page", "url": "https://www.acebeam.com/l35-tactical-flashlight-cree-xhp703-hi" },
-      { "type": "海外レビュー", "label": "1Lumen Acebeam L35 2.0 Review" }
+      {
+        "type": "メーカー公式",
+        "label": "Acebeam L35 2.0 Duty Flashlight Product Page",
+        "url": "https://www.acebeam.com/l35-tactical-flashlight-cree-xhp703-hi"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
       "official": "https://www.acebeam.com/l35-tactical-flashlight-cree-xhp703-hi"
     }
@@ -797,24 +805,25 @@
     "brand": "Olight",
     "name": "Baton 4",
     "form_factor": "ハンディEDC",
-    "led_emitter": "高性能CW LED (SST-40系)",
-    "cri": 70,
-    "cct_k": "6500K",
+    "led_emitter": "CW LED (型番非公表)",
+    "cri": null,
+    "cct_k": "5700K-7000K",
     "max_lumens": 1300,
     "throw_m": 170,
     "battery_type": "16340",
     "usb_c_charging": false,
-    "charging_note": "専用MCCマグネット充電（別売Premium充電ケースはUSB-C充電＆最大5回再充電対応）",
+    "charging_note": "専用MCCマグネット充電（上位セットの充電ケースはUSB-C対応）",
     "switch_type": "サイド",
     "ip_rating": "IPX8",
     "weight_g": 52.5,
-    "weight_note": "電池込み公称重量",
+    "weight_note": "電池含む",
     "length_mm": 63,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "シンプル段階",
     "price_jpy_est": 8900,
+    "verification_status": "販売店",
     "official_use": ["超小型EDC", "日常携行", "キャップクリップ装着"],
-    "community_use": ["親指サイズ1300lmの完成度", "金属スイッチ＋微細レーザー残量インジケータ"],
+    "community_use": ["極小16340サイドスイッチEDC"],
     "features": {
       "magnetic_tailcap": true,
       "tailstand": true,
@@ -823,38 +832,34 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "Olight専用極性16340充電池（650mAh）必須。市販の汎用16340やCR123Aは充電・動作非対応。",
+    "battery_notes": "Olight専用カスタマイズ16340充電池（650mAh）専用。市販の汎用16340やCR123Aでの本体充電・互換運用は不可。",
+    "spec_note": "CRI・LED詳細型番は非公表。旧公式URL変更のため販売店公開仕様に基づき記載。",
     "pros": [
-      "全長63mmの極小サイズに1300lm・0.5lmムーンライト・定電流ドライバを凝縮",
-      "金属製サイドスイッチ周囲のレーザー微細孔で明るさ段階と電池残量を3段階視認可能",
-      "双方向ポケットクリップで帽子のツバに挟めば簡易ヘッドライト化できる"
+      "全長63mm・電池込み52.5gの極小サイズに最大1300lm・0.5lmムーンライトを凝縮",
+      "スイッチ周囲のマイクロレーザー孔インジケータで出力段階と電池残量を視認可能",
+      "双方向クリップで帽子のツバに装着でき、マグネットテールも標準搭載"
     ],
     "cons": [
-      "専用極性16340バッテリーかつ専用MCCマグネット充電ケーブル依存",
-      "6500Kのクールホワイト（CRI70）固定で高演色・暖色オプションがない"
+      "専用極性16340バッテリーおよび専用MCCマグネット充電ケーブル依存",
+      "クールホワイト仕様のみで高演色（CRI90+）オプションがない"
     ],
-    "field_notes": [
+    "field_notes": [],
+    "sources": [
       {
-        "source_type": "国内レビュー / r/flashlight",
-        "topic": "ハードウェア品質と専用電池エコシステムのトレードオフ",
-        "summary": "加工精度・UIの応答性・ドライバ効率は極めて高く、Premium充電ケース併用時の携行体験は唯一無二。一方、汎用電池と高演色LEDを重視する層からは専用セルと6500K固定がネックとして挙げられる。"
+        "type": "販売店仕様",
+        "label": "国内正規販売店公開スペック"
       }
     ],
-    "sources": [
-      { "type": "メーカー公式", "label": "Olight Japan Baton 4 製品ページ", "url": "https://www.olightstore.jp/baton-4" }
-    ],
-    "last_verified": "2026-12",
-    "affiliate_links": {
-      "official": "https://www.olightstore.jp/baton-4"
-    }
+    "last_verified": null,
+    "affiliate_links": {}
   },
   {
     "id": "olight-warrior-3s",
     "brand": "Olight",
     "name": "Warrior 3S",
     "form_factor": "タクティカル・遠距離",
-    "led_emitter": "Luminus SFT-70",
-    "cri": 70,
+    "led_emitter": "TIR光学 + CW LED (SFT-70系)",
+    "cri": null,
     "cct_k": "5700K-6700K",
     "max_lumens": 2300,
     "throw_m": 300,
@@ -864,13 +869,14 @@
     "switch_type": "デュアル",
     "ip_rating": "IPX8",
     "weight_g": 176,
-    "weight_note": "電池込み公称重量",
+    "weight_note": "電池含む",
     "length_mm": 139,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "タクティカル",
     "price_jpy_est": 16800,
+    "verification_status": "販売店",
     "official_use": ["タクティカル・警備", "夜間巡回", "アウトドア"],
-    "community_use": ["2段押しテールスイッチの名機", "近接センサー付き安全設計"],
+    "community_use": ["2段テールスイッチ＋サイドスイッチ併用機"],
     "features": {
       "magnetic_tailcap": true,
       "tailstand": true,
@@ -879,31 +885,26 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "Olight専用極性21700（5000mAh）必須。市販の汎用21700では動作・充電不可。",
+    "battery_notes": "Olight専用カスタマイズ21700充電池（5000mAh）必須。市販の汎用21700セルでは動作・充電不可。",
+    "spec_note": "CRI値は非公表。旧公式URL変更のため販売店公開仕様に基づき記載。",
     "pros": [
-      "半押し（Medium）／全押し（Turbo）の2段メタルテールスイッチが極めて直感的",
-      "TIRレンズ＋SFT-70で300mの照射距離と実用的な周辺光をスリム径（29.5mm）で実現",
-      "高出力時に障害物が近づくと自動減光する光学近接センサー搭載でポケット焦げを防止"
+      "半押し／全押しの2段メタルテールスイッチとサイドスイッチを併用できる操作系",
+      "ヘッド径29.5mmのスリム筐体で最大2300lm・照射距離300mを実現",
+      "高出力時に近接障害物を検知して自動減光する近接センサーを搭載"
     ],
     "cons": [
-      "専用極性21700およびMCC3専用ケーブル必須（USB-C非対応）",
-      "近接センサーが雨滴や濃霧に反応して減光することがある（一時解除は可能）"
+      "専用極性21700およびMCC3専用マグネット充電ケーブル必須（USB-C直挿し非対応）",
+      "雨滴や霧に近接センサーが反応して自動減光する場合がある"
     ],
-    "field_notes": [
+    "field_notes": [],
+    "sources": [
       {
-        "source_type": "r/flashlight / 1Lumen",
-        "topic": "定電流800lm級の長時間持続とUI完成度",
-        "summary": "Turbo 2300lmからのステップダウン後も約800lmを2.5時間以上フラットに維持する優れたBuckドライバを搭載。専用電池を許容できるならタクティカルデュアルスイッチ機として最高峰の操作性。"
+        "type": "販売店仕様",
+        "label": "国内正規販売店公開スペック"
       }
     ],
-    "sources": [
-      { "type": "メーカー公式", "label": "Olight Japan Warrior 3S 製品ページ", "url": "https://www.olightstore.jp/warrior-3s" },
-      { "type": "海外レビュー", "label": "1Lumen Olight Warrior 3S Review" }
-    ],
-    "last_verified": "2026-12",
-    "affiliate_links": {
-      "official": "https://www.olightstore.jp/warrior-3s"
-    }
+    "last_verified": null,
+    "affiliate_links": {}
   },
   {
     "id": "fenix-pd36r-pro",
@@ -911,7 +912,7 @@
     "name": "PD36R Pro",
     "form_factor": "タクティカル・遠距離",
     "led_emitter": "Luminus SFT-70",
-    "cri": 70,
+    "cri": null,
     "cct_k": "6500K",
     "max_lumens": 2800,
     "throw_m": 380,
@@ -921,13 +922,14 @@
     "switch_type": "テール",
     "ip_rating": "IP68",
     "weight_g": 169,
-    "weight_note": "電池込み公称重量",
+    "weight_note": "電池含む",
     "length_mm": 145.8,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "タクティカル",
     "price_jpy_est": 18900,
+    "verification_status": "公式",
     "official_use": ["法執行・警備", "現場点検", "高耐久アウトドア"],
-    "community_use": ["グローブ装着下でも誤操作しないデュアルテール定番", "IP68タフネス機"],
+    "community_use": ["デュアルテールIP68タフネス機"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": false,
@@ -936,28 +938,32 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "付属Fenix ARB-L21-5000 V2.0（保護回路付きボタントップ21700）対応。汎用ボタントップ21700も利用可能だが保護付き長尺セル基準の設計。",
+    "battery_notes": "付属Fenix 5000mAh 21700充電池対応（※公式注記により長尺のARB-L21-6000等は非互換の場合あり）。",
+    "spec_note": "CRI値は非公表。手袋でも操作しやすいデュアルテールスイッチとAER-05リモートスイッチ対応。",
     "pros": [
-      "メイン電源＋モード切替/ストロボのデュアルテールスイッチで片手即応性が抜群",
-      "本体USB-C充電対応かつ内部防水処理済みIP68（水深2m）・耐衝撃1.5mの高信頼設計",
-      "約1000lm（High）を安定維持するタフな定電流回路と5年保証サポート体制"
+      "メイン電源＋モード切替/ストロボのデュアルテールスイッチで片手即応性が高い",
+      "本体USB-C充電対応かつ水深2m防水（IP68）・耐衝撃設計",
+      "最大2800lm・照射距離380m（1247ft）・最長42時間ランタイムの実用性能"
     ],
     "cons": [
-      "最低出力が30lm（Eco）止まりで1lm以下のムーンライトモードがない",
+      "最低出力が30lm（Eco）で1lm以下のムーンライトモードがない",
       "テールスイッチ突出構造のためテールスタンド不可、マグネット非搭載"
     ],
     "field_notes": [
       {
-        "source_type": "国内業務ユーザー / 1Lumen",
-        "topic": "「絶対に壊れてほしくない現場用」としての信頼性",
-        "summary": "マニア向けUIや高演色は持たないが、手袋のまま確実に点灯・ストロボ起動できるデュアルテールと、充電キャップが開いていても浸水しにくい内部防水USB-Cがプロ現場で高く評価されている。"
+        "source_type": "メーカー公式仕様",
+        "topic": "大容量6000mAhセルとの互換性注意",
+        "summary": "Fenix公式ページにて標準5000mAh 21700付属と明記されており、別売の一部長尺セル（ARB-L21-6000等）に関する互換注意が案内されている。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Fenix PD36R Pro Product Page", "url": "https://www.fenixlighting.com/products/fenix-pd36r-pro-rechargeable-flashlight" },
-      { "type": "海外レビュー", "label": "1Lumen Fenix PD36R Pro Review" }
+      {
+        "type": "メーカー公式",
+        "label": "Fenix PD36R PRO Rechargeable Flashlight",
+        "url": "https://www.fenixlighting.com/products/fenix-pd36r-pro-rechargeable-flashlight"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
       "official": "https://www.fenixlighting.com/products/fenix-pd36r-pro-rechargeable-flashlight"
     }
@@ -965,11 +971,11 @@
   {
     "id": "fenix-e12-v2",
     "brand": "Fenix",
-    "name": "E12 V2.0 (単3専用)",
+    "name": "E12 V2.0 (単3専用・販売終了)",
     "form_factor": "ハンディEDC",
     "led_emitter": "MATCH CA18 CW LED",
-    "cri": 70,
-    "cct_k": "6000K",
+    "cri": null,
+    "cct_k": "クールホワイト（数値非公表）",
     "max_lumens": 160,
     "throw_m": 68,
     "battery_type": "単3",
@@ -978,12 +984,15 @@
     "switch_type": "テール",
     "ip_rating": "IP68",
     "weight_g": 27.3,
+    "weight_note": "電池除く",
     "length_mm": 77.6,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "シンプル段階",
     "price_jpy_est": 4400,
-    "official_use": ["防災・長期備蓄", "軽量EDC", "誰でも使える単3ライト"],
-    "community_use": ["単3・1本で極小77.6mmのIP68防水機", "メモリなし必ずLow起動の安全仕様"],
+    "is_discontinued": true,
+    "verification_status": "公式",
+    "official_use": ["防災・長期備蓄", "軽量EDC"],
+    "community_use": ["単3×1本専用IP68小型機（旧定番比較用）"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": true,
@@ -992,27 +1001,32 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "単3形アルカリ乾電池・ニッケル水素（エネループ等）・リチウム乾電池（1.5V）専用。3.7Vの14500リチウムイオン充電池は故障原因になるため使用不可。",
+    "battery_notes": "単3形電池（1.5Vアルカリ・ニッケル水素）1本専用。3.7Vの14500リチウムイオン充電池は使用不可。",
+    "spec_note": "Fenix公式ストアにてDISCONTINUED（販売終了）表記。比較アーカイブとして収録。",
     "pros": [
-      "単3電池1本仕様で全長77.6mm・本体27.3gと驚くほどコンパクト",
-      "待機電流ゼロの物理テールスイッチ＋IP68完全防水で防災袋の長期保管に最適",
-      "モードメモリなし（常に5lmのLowから点灯）のため夜間・停電時に目を眩ませない"
+      "単3電池1本仕様で全長77.6mm・本体27.3gと非常にコンパクト",
+      "待機電流ゼロの物理テールスイッチ＋IP68防塵防水設計",
+      "2ポジションクリップで帽子装着にも対応し、最長70時間ランタイム"
     ],
     "cons": [
-      "最大160lm・68mとリチウムイオン機に比べ絶対的な明るさは控えめ",
-      "14500リチウムイオン充電池には非対応"
+      "メーカー公式で販売終了（Discontinued）となっており市場在庫限り",
+      "最大160lm・68mと控えめで、14500リチウムイオン電池には非対応"
     ],
     "field_notes": [
       {
-        "source_type": "国内防災勢 / r/flashlight",
-        "topic": "リチウム乾電池（Energizer Ultimate Lithium）との長期備蓄相性",
-        "summary": "液漏れせず10年保存可能な1.5V単3リチウム乾電池と組み合わせ、物理スイッチ＋IP68のE12 V2.0を非常持ち出し袋に入れておく構成が非常に堅実と評価されている。"
+        "source_type": "メーカー公式仕様",
+        "topic": "販売終了ステータス",
+        "summary": "Fenix公式製品ページ（SKU: E12V2BK）にてDISCONTINUED / Out of stockとなっており、現行購入時は後継・代替単3モデルの確認が必要。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Fenix E12 V2.0 Product Page", "url": "https://www.fenixlighting.com/products/fenix-e12-v2-aa-flashlight" }
+      {
+        "type": "メーカー公式",
+        "label": "Fenix E12 V2.0 AA Flashlight (DISCONTINUED)",
+        "url": "https://www.fenixlighting.com/products/fenix-e12-v2-aa-flashlight"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
       "official": "https://www.fenixlighting.com/products/fenix-e12-v2-aa-flashlight"
     }
@@ -1020,26 +1034,28 @@
   {
     "id": "nitecore-edc27",
     "brand": "Nitecore",
-    "name": "EDC27 (フラット3000lm)",
+    "name": "EDC27 (フラット3000lm・生産終了)",
     "form_factor": "ハンディEDC",
     "led_emitter": "Luminus SST-40 ×2",
-    "cri": 70,
-    "cct_k": "6500K",
+    "cri": null,
+    "cct_k": "白色（数値非公表）",
     "max_lumens": 3000,
     "throw_m": 220,
     "battery_type": "内蔵リチウム",
     "usb_c_charging": true,
-    "charging_note": "本体USB-Cポート内蔵（1700mAhリチウムポリマー内蔵）",
+    "charging_note": "本体USB-Cポート内蔵（1,700mAhリチウムイオン内蔵）",
     "switch_type": "テール",
     "ip_rating": "IP54",
     "weight_g": 124,
-    "weight_note": "内蔵バッテリー込み公称重量",
+    "weight_note": "内蔵電池込み",
     "length_mm": 135.6,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "タクティカル",
     "price_jpy_est": 13500,
-    "official_use": ["薄型ポケットEDC", "タクティカル即応", "都市部夜間携行"],
-    "community_use": ["厚さ14.2mmフラット形状の先駆者", "OLEDリアルタイム残時間表示"],
+    "is_discontinued": true,
+    "verification_status": "公式",
+    "official_use": ["薄型ポケットEDC", "タクティカル即応"],
+    "community_use": ["厚さ14.2mmフラット形状＋OLED表示機"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": false,
@@ -1048,29 +1064,32 @@
       "pocket_clip": true,
       "replaceable_cell": false
     },
-    "battery_notes": "1700mAhリチウムポリマー電池内蔵（ユーザーによる電池交換不可）。長期劣化時は本体買い替えとなる点に留意。",
+    "battery_notes": "1,700mAhリチウムイオン電池内蔵（ユーザーによる電池交換不可）。",
+    "spec_note": "Nitecore公式ページにてDiscontinued（生産終了、後継はEDC27 UHi / EDC29等）表記。全長135.6mm×幅31.4mm×厚さ14.2mm、最大光度12,200cd。",
     "pros": [
-      "厚さ14.2mmのフラットステンレス筐体でスーツやジーンズのポケットに収まりやすい",
-      "OLEDディスプレイにルーメン値・バッテリー電圧・残り点灯時間をリアルタイム表示",
-      "2段テールスイッチから瞬時に3000lm Turboまたはストロボへアクセス可能"
+      "厚さ14.2mmのPVDチタンコート高強度ステンレス薄型筐体",
+      "OLEDディスプレイに明るさ・バッテリー電圧・残り点灯時間をリアルタイム表示",
+      "ハーフ/フルの2段階ロックアウト機能とデュアルテールスイッチを搭載"
     ],
     "cons": [
-      "バッテリー内蔵式のため交換不可（防災の予備電池交換運用には不向き）",
-      "防水等級がIP54（防沫レベル）であり豪雨や水没環境には非対応",
-      "薄型筐体ゆえ3000lm Turboは十数秒で高温になり自動減光が入る"
+      "メーカー公式でDiscontinued（後継モデルへ移行）",
+      "バッテリー内蔵式のため交換不可、防塵防水等級もIP54止まり"
     ],
     "field_notes": [
       {
-        "source_type": "r/flashlight / 1Lumen",
-        "topic": "半ロックアウトと完全ロックアウトの使い分け",
-        "summary": "フラットEDCのブームを牽引した代表作。ポケット誤点灯を防ぐため、Turbo/ストロボのみ有効にする半ロックと完全ロックを状況に応じて使い分ける運用が推奨される。上位後継のEDC27 UHi等と比較検討されることも多い。"
+        "source_type": "メーカー公式仕様",
+        "topic": "生産終了と後継シリーズへの移行",
+        "summary": "Nitecore公式ページ上で初代EDC27（SST-40×2）はDiscontinued表記となっており、UHi LED搭載の後継機（EDC27 UHi / EDC29）が案内されている。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Nitecore EDC27 Product Page", "url": "https://flashlight.nitecore.com/product/edc27" },
-      { "type": "海外レビュー", "label": "ZeroAir Nitecore EDC27 Review" }
+      {
+        "type": "メーカー公式",
+        "label": "Nitecore EDC27 Product Page",
+        "url": "https://flashlight.nitecore.com/product/edc27"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
       "official": "https://flashlight.nitecore.com/product/edc27"
     }
@@ -1078,26 +1097,27 @@
   {
     "id": "nitecore-nu25-ul",
     "brand": "Nitecore",
-    "name": "NU25 UL (超軽量45gヘッドランプ)",
+    "name": "NU25 MCT UL",
     "form_factor": "L字・ヘッドランプ",
-    "led_emitter": "デュアルコア高効率LED + 高演色補助灯/赤色LED",
-    "cri": 70,
-    "cct_k": "6000K (補助灯CRI90+・赤色LED搭載)",
+    "led_emitter": "NiteLab MCT UHE LEDs + 補助赤色LED",
+    "cri": null,
+    "cct_k": "3000K / 4500K / 6500K切替 + 赤色LED",
     "max_lumens": 400,
-    "throw_m": 64,
+    "throw_m": 132,
     "battery_type": "内蔵リチウム",
     "usb_c_charging": true,
-    "charging_note": "本体USB-Cポート内蔵（650mAh内蔵）",
+    "charging_note": "本体USB-Cポート内蔵（700mAhリチウムイオン内蔵）",
     "switch_type": "サイド",
     "ip_rating": "IP66",
-    "weight_g": 45,
-    "weight_note": "コードヘッドバンド・内蔵電池込み公称重量",
-    "length_mm": 60.1,
+    "weight_g": 47,
+    "weight_note": "ブラケット・ヘッドバンド・内蔵電池込み",
+    "length_mm": 60,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "シンプル段階",
-    "price_jpy_est": 6400,
+    "price_jpy_est": 6800,
+    "verification_status": "公式",
     "official_use": ["ULハイキング・登山", "トレイルランニング", "夜間行動バックアップ"],
-    "community_use": ["ウルトラライト登山界のデファクトスタンダード", "USB-C化＆45gの圧倒的軽さ"],
+    "community_use": ["47g超軽量USB-Cヘッドランプ", "3色温度MCT切替運用"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": false,
@@ -1106,28 +1126,32 @@
       "pocket_clip": false,
       "replaceable_cell": false
     },
-    "battery_notes": "650mAhリチウムイオン電池内蔵（交換不可）。モバイルバッテリーから給電しながらのパススルー点灯に対応。",
-    "spec_note": "メイン灯（スポット/フラッド）は効率重視のCW（約CRI70）。近距離用の補助灯としてCRI90+のウォーム/ニュートラル灯および赤色LEDを搭載。",
+    "battery_notes": "700mAhリチウムイオン電池内蔵（交換不可）。USB-C to USB-Cケーブルおよびディフュージングスタッフサック付属。",
+    "spec_note": "旧NU25 UL（64m/45g/650mAh）の後継にあたる現行公式モデル「NU25 MCT UL」。メイン灯で3000K（暖色）/ 4500K（昼白色）/ 6500K（昼光色）の3色温度切替に対応し、最大132m（4,351cd）・最長45時間ランタイム。CRI数値は公式仕様表で非公表。",
     "pros": [
-      "ショックコード式ヘッドバンドとバッテリー込みでわずか45gの圧倒的超軽量",
-      "USB-C充電・IP66防水防塵・赤色LED・スポット/フラッド切替を全て搭載",
-      "60lmモードで約10時間前後の実用ランタイムがあり、UL登山の定番として実績豊富"
+      "ブラケット・コードバンド・内蔵700mAh電池込みで47gの超軽量設計",
+      "メイン灯だけで3000K（霧・雨天向け）/ 4500K / 6500Kの3色温度を切り替え可能＋赤色補助灯搭載",
+      "USB-C充電・IP66防塵防水・1m耐落下・簡易ランタン化できるスタッフサック付属"
     ],
     "cons": [
-      "バッテリー内蔵（650mAh）のため一晩中200lm以上で照らし続ける用途には容量不足",
-      "ショックコードバンドは軽量だが、激しい走行時は通常幅バンド版の方が安定する"
+      "700mAh内蔵バッテリー式のため予備セル交換による長期無充電運用は不可",
+      "CRIの具体的な数値は公式スペック表に明記されていない"
     ],
     "field_notes": [
       {
-        "source_type": "r/Ultralight / 国内ULハイカー",
-        "topic": "旧NU25（Micro-USB）からのUSB-C完全移行機",
-        "summary": "世界中のスルーハイカーに愛用された旧NU25をUSB-C化し、最初からバンジーコードバンドを標準装備したUL版。重量を1g単位で削る登山・ファストパッキングでは現在も最有力候補。"
+        "source_type": "メーカー公式仕様",
+        "topic": "旧NU25 ULからNU25 MCT ULへの仕様刷新",
+        "summary": "公式URL（/product/nu25ul）は現在後継のNU25 MCT ULとなっており、バッテリー容量が700mAh、最大照射距離が132m（4,351cd）、重量が47g（バンド・ブラケット込）、寸法60.0×33.0×25.7mmに更新されている。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Nitecore NU25 UL Product Page", "url": "https://flashlight.nitecore.com/product/nu25ul" }
+      {
+        "type": "メーカー公式",
+        "label": "Nitecore NU25 MCT UL Product Page",
+        "url": "https://flashlight.nitecore.com/product/nu25ul"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
       "official": "https://flashlight.nitecore.com/product/nu25ul"
     }
@@ -1135,83 +1159,27 @@
   {
     "id": "gentos-rx-186rs",
     "brand": "GENTOS",
-    "name": "RX-186RS (レックス・フォーカス)",
+    "name": "RX-186RS (REXEED スライドフォーカス)",
     "form_factor": "ハンディEDC",
-    "led_emitter": "高輝度チップタイプ白色LED",
-    "cri": 70,
-    "cct_k": "6500K",
-    "max_lumens": 600,
-    "throw_m": 194,
+    "led_emitter": "高輝度チップタイプ白色LED×1",
+    "cri": null,
+    "cct_k": "白色（色温度非公表）",
+    "max_lumens": 800,
+    "throw_m": 192,
     "battery_type": "内蔵リチウム",
     "usb_c_charging": false,
-    "charging_note": "Micro-USB充電（専用リチウムイオン充電池 3.7V 2800mAh内蔵）",
+    "charging_note": "Micro-USB充電（専用リチウムイオン充電池 GA-08 3.7V 2,800mAh付属）",
     "switch_type": "テール",
     "ip_rating": "IP66",
-    "weight_g": 187,
-    "weight_note": "電池込み公称重量",
-    "length_mm": 134.5,
+    "weight_g": 177,
+    "weight_note": "電池含む",
+    "length_mm": 141.8,
     "driver_type": "非公表",
     "ui_type": "シンプル段階",
     "price_jpy_est": 5500,
-    "official_use": ["国内現場作業・点検", "防災・家庭用常備", "警備"],
-    "community_use": ["ホームセンター定番機とのスペック比較ベンチマーク", "スライドフォーカス需要"],
-    "features": {
-      "magnetic_tailcap": false,
-      "tailstand": false,
-      "moonlight_mode": false,
-      "lockout": false,
-      "pocket_clip": false,
-      "replaceable_cell": false
-    },
-    "battery_notes": "専用リチウムイオン充電池（3.7V 2800mAh）内蔵。市販の18650セルとの互換性はなく、充電端子もMicro-USB。",
-    "pros": [
-      "国内ホームセンターや家電量販店で実物を見てすぐ購入でき、国内サポートが確実",
-      "ヘッドを前後にスライドするだけでワイド〜スポットを無段階調整できるフォーカス機能",
-      "IP66耐塵耐水・2m落下耐久と現場でのタフネス基準を満たす"
-    ],
-    "cons": [
-      "同価格帯のWurkkos FC11CやConvoyと比べると、LED型番・CRI・ドライバ方式が非公表で出力密度も控えめ",
-      "充電端子が旧世代のMicro-USBであり、専用バッテリー内蔵で汎用性がない"
-    ],
-    "field_notes": [
-      {
-        "source_type": "国内フラッシュライト比較論点",
-        "topic": "国内定番フォーカス機と海外エンスージアスト機の決定的な違い",
-        "summary": "GENTOSのスライドフォーカスは近距離の円形均一配光が分かりやすく現場ユーザーに根強い人気がある一方、同予算の海外機（FC11C等）はCRI90+のNichia 519A・Buck定電流・USB-C・汎用18650対応でスペック効率に大きな差がつく。"
-      }
-    ],
-    "sources": [
-      { "type": "メーカー公式", "label": "GENTOS RX-186RS 製品ページ", "url": "https://www.gentos.jp/products/rx-186rs/" }
-    ],
-    "last_verified": "2026-12",
-    "affiliate_links": {
-      "official": "https://www.gentos.jp/products/rx-186rs/"
-    }
-  },
-  {
-    "id": "gentos-sg-405",
-    "brand": "GENTOS",
-    "name": "閃 SG-405 (単3×2 フォーカス)",
-    "form_factor": "ハンディEDC",
-    "led_emitter": "高輝度チップタイプ白色LED",
-    "cri": 70,
-    "cct_k": "6500K",
-    "max_lumens": 250,
-    "throw_m": 118,
-    "battery_type": "単3",
-    "battery_count": 2,
-    "usb_c_charging": false,
-    "charging_note": "本体充電なし（単3形アルカリ電池×2本）",
-    "switch_type": "テール",
-    "ip_rating": "IP64",
-    "weight_g": 102,
-    "weight_note": "電池込み公称重量",
-    "length_mm": 130.7,
-    "driver_type": "非公表",
-    "ui_type": "シンプル段階",
-    "price_jpy_est": 2800,
-    "official_use": ["防災・家庭用懐中電灯", "夜間散歩・自転車補助", "国内定番エントリー"],
-    "community_use": ["国内「閃（セン）」シリーズのロングセラー比較枠", "フォーカスコントロール入門"],
+    "verification_status": "公式",
+    "official_use": ["現場作業・点検", "防災・家庭用常備", "警備"],
+    "community_use": ["国内量販スライドフォーカス機"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": false,
@@ -1220,27 +1188,95 @@
       "pocket_clip": false,
       "replaceable_cell": true
     },
-    "battery_notes": "単3形アルカリ乾電池×2本（ニッケル水素エネループも実運用可能だが公称ランタイムはアルカリ基準）。",
+    "battery_notes": "専用リチウムイオン充電池（型番：GA-08、3.7V 2,800mAh、JAN：4950654 037005）使用。市販の汎用18650セルとの互換性はなく、充電端子はMicro-USB。",
+    "spec_note": "Max 800lm（7h / 9250cd）/ High 400lm（12h）/ Mid 180lm（24h）/ Eco 50lm（80h）。本体サイズ約φ29.5×141.8mm、質量約177g（電池含む）。後継モデルはRX-386R。JAN：4950654 042658。",
     "pros": [
-      "2,000円台後半で入手しやすく、全国の家電量販店・ホームセンターで手に入る",
-      "単3×2本のシンプルな構成とツイストフォーカスで誰でも直感的に扱える",
-      "250lmで約8時間（公称）と単3機として扱いやすい実用バランス"
+      "国内量販店・ホームセンターで入手しやすく別売専用充電池（GA-08）も供給されている",
+      "ヘッドを前後に動かすスライドフォーカスで円形照射（サークルビーム）の照射角を素早く調整可能",
+      "IP66耐塵・耐水および2m落下耐久、インスタントオフスイッチを搭載"
     ],
     "cons": [
-      "防水はIP64（防沫）止まりで水没非対応、LED演色性・ドライバ仕様は非公表",
-      "同価格帯のAcebeam Pokelit AA（519A / IP68 / 14500+単3）と比較すると基本スペック差が大きい"
+      "充電端子がMicro-USBでありUSB-C非対応（後継はRX-386R）",
+      "LED型番・CRI演色性・色温度・ドライバ方式が非公表で、市販18650セルも使用不可"
     ],
     "field_notes": [
       {
-        "source_type": "国内スレ / 防災比較",
-        "topic": "「閃シリーズ」から本格EDCライトへステップアップする基準機",
-        "summary": "日本の多くのユーザーが最初に手にする定番ライト。ここから高演色（CRI90+）やIP68防水、定電流ドライバ、14500/18650の世界へ移行する際の比較ベンチマークとして重要な立ち位置にある。"
+        "source_type": "メーカー公式仕様",
+        "topic": "各モード出力と後継モデル",
+        "summary": "公称スペックは最大800lm・最大照射距離192m・電池込み177g・φ29.5×141.8mm。USB-C化された後継モデルとしてRX-386Rが展開されている。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "GENTOS 閃 SG-405 製品ページ", "url": "https://www.gentos.jp/products/sg-405/" }
+      {
+        "type": "メーカー公式",
+        "label": "GENTOS RX-186RS 製品情報",
+        "url": "https://www.gentos.jp/products/rx-186rs/"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
+    "affiliate_links": {
+      "official": "https://www.gentos.jp/products/rx-186rs/"
+    }
+  },
+  {
+    "id": "gentos-sg-405",
+    "brand": "GENTOS",
+    "name": "閃 SG-405 (単4×3 ツイストフォーカス)",
+    "form_factor": "ハンディEDC",
+    "led_emitter": "高輝度チップタイプ白色LED×1",
+    "cri": null,
+    "cct_k": "白色（色温度非公表）",
+    "max_lumens": 250,
+    "throw_m": 140,
+    "battery_type": "単4",
+    "battery_count": 3,
+    "usb_c_charging": false,
+    "charging_note": "本体充電なし（単4形アルカリ電池×3本・エネループ使用可能）",
+    "switch_type": "テール",
+    "ip_rating": "IP64",
+    "weight_g": 110,
+    "weight_note": "電池含む",
+    "length_mm": 107.5,
+    "driver_type": "非公表",
+    "ui_type": "シンプル段階",
+    "price_jpy_est": 2800,
+    "verification_status": "公式",
+    "official_use": ["家庭用懐中電灯", "夜間散歩", "国内定番エントリー"],
+    "community_use": ["単4×3ツイストフォーカス機"],
+    "features": {
+      "magnetic_tailcap": false,
+      "tailstand": false,
+      "moonlight_mode": false,
+      "lockout": false,
+      "pocket_clip": false,
+      "replaceable_cell": true
+    },
+    "battery_notes": "単4形アルカリ電池×3本使用（公式にエネループ使用可能と明記）。※単3電池には非対応のため防災備蓄での電池規格統一時は注意。",
+    "spec_note": "明るさ約250lm（約4880cd）・点灯時間約7時間・最大照射距離約140m。本体サイズ約φ29.8×107.5mm、本体質量約110g（電池含む）。耐塵・防滴（IP64準拠）、2m落下耐久。JAN：4950654 039948。",
+    "pros": [
+      "全国の家電量販店・ホームセンターで安価に入手できエネループ（単4×3本）に公式対応",
+      "シンプルなON/OFF点灯のみのテールスイッチとツイストフォーカスで誰でも迷わず扱える",
+      "全長107.5mm・2m落下耐久・IP64耐塵防滴仕様"
+    ],
+    "cons": [
+      "使用電池が単4形×3本（カートリッジ式）であり、単3形電池には対応しない",
+      "調光段階がなく（ON/OFFのみ）、防水はIP64防滴止まりでCRI・色温度も非公表"
+    ],
+    "field_notes": [
+      {
+        "source_type": "メーカー公式仕様",
+        "topic": "使用電池規格（単4×3本）の確認注意",
+        "summary": "SG-405は単4形アルカリ電池×3本仕様（φ29.8×107.5mm・電池込み110g・最大140m）。単3電池を備蓄基準にする場合は単3/14500対応モデル（Pokelit AA等）と明確に区別する必要がある。"
+      }
+    ],
+    "sources": [
+      {
+        "type": "メーカー公式",
+        "label": "GENTOS 閃 SG-405 製品情報",
+        "url": "https://www.gentos.jp/products/sg-405/"
+      }
+    ],
+    "last_verified": "2026-12-21",
     "affiliate_links": {
       "official": "https://www.gentos.jp/products/sg-405/"
     }
@@ -1254,19 +1290,21 @@
     "cri": 90,
     "cct_k": "4000K",
     "max_lumens": 660,
-    "throw_m": 185,
+    "throw_m": null,
     "battery_type": "18650",
     "usb_c_charging": false,
     "charging_note": "本体充電なし（別途18650充電器が必要）",
     "switch_type": "サイド",
     "ip_rating": "IPX8",
     "weight_g": 38,
-    "length_mm": 92.5,
+    "weight_note": "電池除く",
+    "length_mm": 92,
     "driver_type": "定電流/Buck・Boost",
     "ui_type": "シンプル段階",
     "price_jpy_est": 14500,
-    "official_use": ["究極の軽量18650 EDC", "登山・長期フィールド行動"],
-    "community_use": ["r/flashlight カルト的人気の「上がりEDC」", "ポッティング基板＋超高効率Boostドライバ"],
+    "verification_status": "公式",
+    "official_use": ["超軽量18650 EDC", "登山・長期フィールド行動"],
+    "community_use": ["全長92mm・38gの極小18650機"],
     "features": {
       "magnetic_tailcap": false,
       "tailstand": true,
@@ -1275,29 +1313,32 @@
       "pocket_clip": true,
       "replaceable_cell": true
     },
-    "battery_notes": "非保護フラットトップ18650専用（全長65.2mm以下必須）。保護回路付きやボタントップ18650は物理的に蓋が閉まらない。Sanyo NCR18650GA / Molicel M35A等が定番。",
-    "spec_note": "一体削り出し（ユニボディ）筐体＋電子基板ポッティング（樹脂封止）構造。G5/G6/G7の3グループで全12段階の明るさを自在に割り当て可能。",
+    "battery_notes": "非保護フラットトップ18650専用（全長65.0〜65.2mm必須）。公式警告により保護回路付きやボタントップ18650は内部接点破損・保証対象外となるため使用厳禁。",
+    "spec_note": "公式仕様はビーム角表記（80°スピル / 8°ホットスポット）でANSI照射距離(m)は非公表。全長92mm（3.62 inch）×ヘッド径24.5mm、本体38g。最低出力0.03lm（5.4ヶ月連続点灯）〜最大660lm（PID温度制御）。",
     "pros": [
-      "18650搭載機でありながら全長92.5mm・本体38g（他社14500機並み）の驚異的サイズ",
-      "業界最高クラスの効率を誇るBoost定電流ドライバと0.06lmの超極低ムーンライト（数ヶ月連続点灯）",
-      "ユニボディ＋ポッティング基板＋埋込サイドスイッチによる圧倒的な耐衝撃性・誤点灯耐性"
+      "18650搭載機でありながら全長92mm・本体38gの超小型軽量サイズ",
+      "ドームレスNichia 719A（4000K / CRI90+）＋Boost定電流回路＋0.03lm超低ムーンライト（最長5.4ヶ月）",
+      "電池の自己放電より遥かに小さい極小待機電力と埋込サイドスイッチによる誤点灯耐性"
     ],
     "cons": [
-      "日本からの入手性がやや限定的（海外専門店や個人輸入中心）で価格も高め",
-      "非保護フラットトップ18650しか入らず、USB-C充電やマグネットテールも非搭載"
+      "全長65.0〜65.2mmの非保護フラットトップ18650しか物理的に使用できない",
+      "国内正規流通が少なく個人輸入中心で、本体USB-C充電・マグネットテール非搭載"
     ],
     "field_notes": [
       {
-        "source_type": "r/flashlight カルト定番",
-        "topic": "「1本だけ残すならZebralight SC64/SC65」と言われる理由",
-        "summary": "最大ルーメン競争とは無縁だが、38gの18650ユニボディ、ポッティングによる壊れにくさ、Nichia 719A 4000Kの扱いやすい集光寄り高演色ビーム、そして超低待機電力の完成度から、最終的にここに行き着くマニアが後を絶たない。"
+        "source_type": "メーカー公式仕様",
+        "topic": "厳格なセル長制限（65.0〜65.2mm）",
+        "summary": "Zebralight公式ページ冒頭にて「flat top unprotected 18650s only (65.0-65.2 mm long)」と明記されており、それ以外のセルを無理に装填すると内部接点を損傷する。"
       }
     ],
     "sources": [
-      { "type": "メーカー公式", "label": "Zebralight SC65c HI Product Page", "url": "https://www.zebralight.com/SC65c-HI-18650-4000K-High-CRI-Flashlight_p_254.html" },
-      { "type": "海外レビュー", "label": "r/flashlight SC65c HI Runtime & Tint Measurements" }
+      {
+        "type": "メーカー公式",
+        "label": "Zebralight SC65c HI 18650 4000K High CRI Flashlight",
+        "url": "https://www.zebralight.com/SC65c-HI-18650-4000K-High-CRI-Flashlight_p_254.html"
+      }
     ],
-    "last_verified": "2026-12",
+    "last_verified": "2026-12-21",
     "affiliate_links": {
       "official": "https://www.zebralight.com/SC65c-HI-18650-4000K-High-CRI-Flashlight_p_254.html"
     }
