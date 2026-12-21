@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://flashlight-db.pages.dev',
+  site: process.env.SITE_URL || 'https://flashlight-db.soushiman190810.workers.dev',
   output: 'static',
   integrations: [react(), sitemap()],
   vite: {
