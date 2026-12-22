@@ -11,7 +11,7 @@ const {
   description = 'Nichia 519A・CRI演色性・色温度(CCT)・Buck/Boost定電流ドライバ・Anduril 2・18650/21700/単3電池規格で横断比較できる日本語LEDフラッシュライト・EDCライトデータベース。',
 } = Astro.props;
 
-const siteOrigin = Astro.site ?? new URL('https://flashlight-db.soushiman190810.workers.dev');
+const siteOrigin = Astro.site ?? new URL('https://flashlight-db.gear-index.workers.dev');
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '1-VPT0x5tKYa5sLNyCvq3ohTZrvJOUZqm6oWfnE7TQk';
 const isHome = Astro.url.pathname === '/';
